@@ -1,0 +1,1024 @@
+{
+  "settings": {
+    "references": {
+      "distance": 4247,
+      "p-value": 1000
+    },
+    "batches": 200,
+    "shifted_batches": 100,
+    "target_false_alarms": 0.05,
+    "column_sets": {
+      "all 14 columns": null,
+      "without education": [
+        "education",
+        "education-num"
+      ]
+    }
+  },
+  "results": {
+    "distance": {
+      "100": {
+        "reference_rows": 4247,
+        "methods": {
+          "education-num": "Wasserstein distance (normed)",
+          "age": "Wasserstein distance (normed)",
+          "capital-gain": "Wasserstein distance (normed)",
+          "hours-per-week": "Wasserstein distance (normed)",
+          "capital-loss": "Wasserstein distance (normed)",
+          "fnlwgt": "Wasserstein distance (normed)",
+          "education": "Jensen-Shannon distance",
+          "occupation": "Jensen-Shannon distance",
+          "native-country": "Jensen-Shannon distance",
+          "workclass": "Jensen-Shannon distance",
+          "marital-status": "Jensen-Shannon distance",
+          "relationship": "Jensen-Shannon distance",
+          "race": "Jensen-Shannon distance",
+          "sex": "Jensen-Shannon distance"
+        },
+        "column_false_alarms": {
+          "education-num": 0.48,
+          "age": 0.59,
+          "capital-gain": 0.45,
+          "hours-per-week": 0.75,
+          "capital-loss": 0.34,
+          "fnlwgt": 0.72,
+          "education": 0.85,
+          "occupation": 0.9,
+          "native-country": 1.0,
+          "workclass": 0.265,
+          "marital-status": 0.27,
+          "relationship": 0.22,
+          "race": 0.14,
+          "sex": 0.015
+        },
+        "all 14 columns": {
+          "calibrated_quantile": 0.995,
+          "calibrated_thresholds": {
+            "education-num": 0.2545185812403174,
+            "age": 0.27722164640080466,
+            "capital-gain": 0.3503036455114232,
+            "hours-per-week": 0.3048048854375683,
+            "capital-loss": 0.4062090752663745,
+            "fnlwgt": 0.4251861566096336,
+            "education": 0.2265006275891099,
+            "occupation": 0.213322224815196,
+            "native-country": 0.2379188817816916,
+            "workclass": 0.1525597720968576,
+            "marital-status": 0.1528468546769164,
+            "relationship": 0.14466937900235716,
+            "race": 0.13618924191597032,
+            "sex": 0.11354411920938695
+          },
+          "false_alarms": {
+            "dataset_rule": 0.63,
+            "any_column_default": 1.0,
+            "any_column_calibrated": 0.07
+          },
+          "shifted": {
+            "0.1": {
+              "dataset_rule": 0.63,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 0.65
+            },
+            "0.25": {
+              "dataset_rule": 0.88,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "0.5": {
+              "dataset_rule": 0.88,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "1.0": {
+              "dataset_rule": 0.96,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            }
+          }
+        },
+        "without education": {
+          "calibrated_quantile": 0.995,
+          "calibrated_thresholds": {
+            "age": 0.27722164640080466,
+            "capital-gain": 0.3503036455114232,
+            "hours-per-week": 0.3048048854375683,
+            "capital-loss": 0.4062090752663745,
+            "fnlwgt": 0.4251861566096336,
+            "occupation": 0.213322224815196,
+            "native-country": 0.2379188817816916,
+            "workclass": 0.1525597720968576,
+            "marital-status": 0.1528468546769164,
+            "relationship": 0.14466937900235716,
+            "race": 0.13618924191597032,
+            "sex": 0.11354411920938695
+          },
+          "false_alarms": {
+            "dataset_rule": 0.545,
+            "any_column_default": 1.0,
+            "any_column_calibrated": 0.055
+          },
+          "shifted": {
+            "0.1": {
+              "dataset_rule": 0.49,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 0.04
+            },
+            "0.25": {
+              "dataset_rule": 0.53,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 0.06
+            },
+            "0.5": {
+              "dataset_rule": 0.61,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 0.1
+            },
+            "1.0": {
+              "dataset_rule": 0.77,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 0.55
+            }
+          }
+        }
+      },
+      "300": {
+        "reference_rows": 4247,
+        "methods": {
+          "education-num": "Wasserstein distance (normed)",
+          "age": "Wasserstein distance (normed)",
+          "capital-gain": "Wasserstein distance (normed)",
+          "hours-per-week": "Wasserstein distance (normed)",
+          "capital-loss": "Wasserstein distance (normed)",
+          "fnlwgt": "Wasserstein distance (normed)",
+          "education": "Jensen-Shannon distance",
+          "occupation": "Jensen-Shannon distance",
+          "native-country": "Jensen-Shannon distance",
+          "workclass": "Jensen-Shannon distance",
+          "marital-status": "Jensen-Shannon distance",
+          "relationship": "Jensen-Shannon distance",
+          "race": "Jensen-Shannon distance",
+          "sex": "Jensen-Shannon distance"
+        },
+        "column_false_alarms": {
+          "education-num": 0.09,
+          "age": 0.105,
+          "capital-gain": 0.155,
+          "hours-per-week": 0.22,
+          "capital-loss": 0.075,
+          "fnlwgt": 0.195,
+          "education": 0.035,
+          "occupation": 0.125,
+          "native-country": 1.0,
+          "workclass": 0.005,
+          "marital-status": 0.0,
+          "relationship": 0.0,
+          "race": 0.0,
+          "sex": 0.0
+        },
+        "all 14 columns": {
+          "calibrated_quantile": 0.995,
+          "calibrated_thresholds": {
+            "education-num": 0.16645697899188716,
+            "age": 0.15650528406996397,
+            "capital-gain": 0.21710065047126098,
+            "hours-per-week": 0.18770763662711226,
+            "capital-loss": 0.17627411299302695,
+            "fnlwgt": 0.15395614149454617,
+            "education": 0.12418438824201032,
+            "occupation": 0.12474602232764968,
+            "native-country": 0.16586824264903519,
+            "workclass": 0.09690746977430956,
+            "marital-status": 0.09716551862226845,
+            "relationship": 0.0907176150329004,
+            "race": 0.0842810174872534,
+            "sex": 0.06377970063736955
+          },
+          "false_alarms": {
+            "dataset_rule": 0.0,
+            "any_column_default": 1.0,
+            "any_column_calibrated": 0.05
+          },
+          "shifted": {
+            "0.1": {
+              "dataset_rule": 0.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "0.25": {
+              "dataset_rule": 0.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "0.5": {
+              "dataset_rule": 0.06,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "1.0": {
+              "dataset_rule": 0.38,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            }
+          }
+        },
+        "without education": {
+          "calibrated_quantile": 0.995,
+          "calibrated_thresholds": {
+            "age": 0.15650528406996397,
+            "capital-gain": 0.21710065047126098,
+            "hours-per-week": 0.18770763662711226,
+            "capital-loss": 0.17627411299302695,
+            "fnlwgt": 0.15395614149454617,
+            "occupation": 0.12474602232764968,
+            "native-country": 0.16586824264903519,
+            "workclass": 0.09690746977430956,
+            "marital-status": 0.09716551862226845,
+            "relationship": 0.0907176150329004,
+            "race": 0.0842810174872534,
+            "sex": 0.06377970063736955
+          },
+          "false_alarms": {
+            "dataset_rule": 0.0,
+            "any_column_default": 1.0,
+            "any_column_calibrated": 0.045
+          },
+          "shifted": {
+            "0.1": {
+              "dataset_rule": 0.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 0.03
+            },
+            "0.25": {
+              "dataset_rule": 0.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 0.07
+            },
+            "0.5": {
+              "dataset_rule": 0.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 0.41
+            },
+            "1.0": {
+              "dataset_rule": 0.11,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            }
+          }
+        }
+      },
+      "1000": {
+        "reference_rows": 4247,
+        "methods": {
+          "education-num": "Wasserstein distance (normed)",
+          "age": "Wasserstein distance (normed)",
+          "capital-gain": "Wasserstein distance (normed)",
+          "hours-per-week": "Wasserstein distance (normed)",
+          "capital-loss": "Wasserstein distance (normed)",
+          "fnlwgt": "Wasserstein distance (normed)",
+          "education": "Jensen-Shannon distance",
+          "occupation": "Jensen-Shannon distance",
+          "native-country": "Jensen-Shannon distance",
+          "workclass": "Jensen-Shannon distance",
+          "marital-status": "Jensen-Shannon distance",
+          "relationship": "Jensen-Shannon distance",
+          "race": "Jensen-Shannon distance",
+          "sex": "Jensen-Shannon distance"
+        },
+        "column_false_alarms": {
+          "education-num": 0.0,
+          "age": 0.0,
+          "capital-gain": 0.005,
+          "hours-per-week": 0.01,
+          "capital-loss": 0.0,
+          "fnlwgt": 0.0,
+          "education": 0.0,
+          "occupation": 0.0,
+          "native-country": 0.0,
+          "workclass": 0.0,
+          "marital-status": 0.0,
+          "relationship": 0.0,
+          "race": 0.0,
+          "sex": 0.0
+        },
+        "all 14 columns": {
+          "calibrated_quantile": 0.995,
+          "calibrated_thresholds": {
+            "education-num": 0.0887956890574825,
+            "age": 0.11298965247433426,
+            "capital-gain": 0.14782438390873495,
+            "hours-per-week": 0.09910841428877522,
+            "capital-loss": 0.08693618497205494,
+            "fnlwgt": 0.10727192573142097,
+            "education": 0.06261407001109315,
+            "occupation": 0.0883912306509583,
+            "native-country": 0.10876414258856007,
+            "workclass": 0.05463553850047517,
+            "marital-status": 0.052072102529871746,
+            "relationship": 0.04576821276328219,
+            "race": 0.0498076053066354,
+            "sex": 0.03474282309382128
+          },
+          "false_alarms": {
+            "dataset_rule": 0.0,
+            "any_column_default": 0.015,
+            "any_column_calibrated": 0.045
+          },
+          "shifted": {
+            "0.1": {
+              "dataset_rule": 0.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "0.25": {
+              "dataset_rule": 0.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "0.5": {
+              "dataset_rule": 0.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "1.0": {
+              "dataset_rule": 0.07,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            }
+          }
+        },
+        "without education": {
+          "calibrated_quantile": 0.995,
+          "calibrated_thresholds": {
+            "age": 0.11298965247433426,
+            "capital-gain": 0.14782438390873495,
+            "hours-per-week": 0.09910841428877522,
+            "capital-loss": 0.08693618497205494,
+            "fnlwgt": 0.10727192573142097,
+            "occupation": 0.0883912306509583,
+            "native-country": 0.10876414258856007,
+            "workclass": 0.05463553850047517,
+            "marital-status": 0.052072102529871746,
+            "relationship": 0.04576821276328219,
+            "race": 0.0498076053066354,
+            "sex": 0.03474282309382128
+          },
+          "false_alarms": {
+            "dataset_rule": 0.0,
+            "any_column_default": 0.015,
+            "any_column_calibrated": 0.045
+          },
+          "shifted": {
+            "0.1": {
+              "dataset_rule": 0.0,
+              "any_column_default": 0.04,
+              "any_column_calibrated": 0.02
+            },
+            "0.25": {
+              "dataset_rule": 0.0,
+              "any_column_default": 0.1,
+              "any_column_calibrated": 0.03
+            },
+            "0.5": {
+              "dataset_rule": 0.0,
+              "any_column_default": 0.53,
+              "any_column_calibrated": 0.71
+            },
+            "1.0": {
+              "dataset_rule": 0.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            }
+          }
+        }
+      },
+      "3000": {
+        "reference_rows": 4247,
+        "methods": {
+          "education-num": "Wasserstein distance (normed)",
+          "age": "Wasserstein distance (normed)",
+          "capital-gain": "Wasserstein distance (normed)",
+          "hours-per-week": "Wasserstein distance (normed)",
+          "capital-loss": "Wasserstein distance (normed)",
+          "fnlwgt": "Wasserstein distance (normed)",
+          "education": "Jensen-Shannon distance",
+          "occupation": "Jensen-Shannon distance",
+          "native-country": "Jensen-Shannon distance",
+          "workclass": "Jensen-Shannon distance",
+          "marital-status": "Jensen-Shannon distance",
+          "relationship": "Jensen-Shannon distance",
+          "race": "Jensen-Shannon distance",
+          "sex": "Jensen-Shannon distance"
+        },
+        "column_false_alarms": {
+          "education-num": 0.0,
+          "age": 0.0,
+          "capital-gain": 0.0,
+          "hours-per-week": 0.0,
+          "capital-loss": 0.0,
+          "fnlwgt": 0.0,
+          "education": 0.0,
+          "occupation": 0.0,
+          "native-country": 0.0,
+          "workclass": 0.0,
+          "marital-status": 0.0,
+          "relationship": 0.0,
+          "race": 0.0,
+          "sex": 0.0
+        },
+        "all 14 columns": {
+          "calibrated_quantile": 0.995,
+          "calibrated_thresholds": {
+            "education-num": 0.04392347545817188,
+            "age": 0.06606928089887097,
+            "capital-gain": 0.07301596503643236,
+            "hours-per-week": 0.060754265177913665,
+            "capital-loss": 0.06829210660252835,
+            "fnlwgt": 0.05995751366395591,
+            "education": 0.04046012629946123,
+            "occupation": 0.04929296764935353,
+            "native-country": 0.06301693557827741,
+            "workclass": 0.03257956559071418,
+            "marital-status": 0.032170077574784066,
+            "relationship": 0.027515044151795898,
+            "race": 0.031068767297792753,
+            "sex": 0.014835462550022046
+          },
+          "false_alarms": {
+            "dataset_rule": 0.0,
+            "any_column_default": 0.0,
+            "any_column_calibrated": 0.06
+          },
+          "shifted": {
+            "0.1": {
+              "dataset_rule": 0.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "0.25": {
+              "dataset_rule": 0.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "0.5": {
+              "dataset_rule": 0.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "1.0": {
+              "dataset_rule": 0.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            }
+          }
+        },
+        "without education": {
+          "calibrated_quantile": 0.995,
+          "calibrated_thresholds": {
+            "age": 0.06606928089887097,
+            "capital-gain": 0.07301596503643236,
+            "hours-per-week": 0.060754265177913665,
+            "capital-loss": 0.06829210660252835,
+            "fnlwgt": 0.05995751366395591,
+            "occupation": 0.04929296764935353,
+            "native-country": 0.06301693557827741,
+            "workclass": 0.03257956559071418,
+            "marital-status": 0.032170077574784066,
+            "relationship": 0.027515044151795898,
+            "race": 0.031068767297792753,
+            "sex": 0.014835462550022046
+          },
+          "false_alarms": {
+            "dataset_rule": 0.0,
+            "any_column_default": 0.0,
+            "any_column_calibrated": 0.035
+          },
+          "shifted": {
+            "0.1": {
+              "dataset_rule": 0.0,
+              "any_column_default": 0.0,
+              "any_column_calibrated": 0.07
+            },
+            "0.25": {
+              "dataset_rule": 0.0,
+              "any_column_default": 0.0,
+              "any_column_calibrated": 0.61
+            },
+            "0.5": {
+              "dataset_rule": 0.0,
+              "any_column_default": 0.07,
+              "any_column_calibrated": 1.0
+            },
+            "1.0": {
+              "dataset_rule": 0.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            }
+          }
+        }
+      }
+    },
+    "p-value": {
+      "100": {
+        "reference_rows": 1000,
+        "methods": {
+          "education-num": "K-S p_value",
+          "age": "K-S p_value",
+          "capital-gain": "K-S p_value",
+          "hours-per-week": "K-S p_value",
+          "capital-loss": "K-S p_value",
+          "fnlwgt": "K-S p_value",
+          "education": "chi-square p_value",
+          "occupation": "chi-square p_value",
+          "native-country": "chi-square p_value",
+          "workclass": "chi-square p_value",
+          "marital-status": "chi-square p_value",
+          "relationship": "chi-square p_value",
+          "race": "chi-square p_value",
+          "sex": "Z-test p_value"
+        },
+        "column_false_alarms": {
+          "education-num": 0.02,
+          "age": 0.02,
+          "capital-gain": 0.0,
+          "hours-per-week": 0.01,
+          "capital-loss": 0.0,
+          "fnlwgt": 0.035,
+          "education": 0.08,
+          "occupation": 0.08,
+          "native-country": 0.715,
+          "workclass": 0.15,
+          "marital-status": 0.135,
+          "relationship": 0.055,
+          "race": 0.125,
+          "sex": 0.035
+        },
+        "all 14 columns": {
+          "calibrated_quantile": 0.99,
+          "calibrated_thresholds": {
+            "education-num": -0.09019868752548682,
+            "age": -0.019368684509729617,
+            "capital-gain": -0.40533687259832335,
+            "hours-per-week": -0.004571641704711205,
+            "capital-loss": -0.9348467557530545,
+            "fnlwgt": -0.008236127092842108,
+            "education": -0.0068831876329853445,
+            "occupation": -0.0,
+            "native-country": -0.0,
+            "workclass": -0.0,
+            "marital-status": -0.0,
+            "relationship": -0.009524094077830236,
+            "race": -6.610476409909892e-05,
+            "sex": -0.005680923739363131
+          },
+          "false_alarms": {
+            "dataset_rule": 0.0,
+            "any_column_default": 0.89,
+            "any_column_calibrated": 0.095
+          },
+          "shifted": {
+            "0.1": {
+              "dataset_rule": 0.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "0.25": {
+              "dataset_rule": 0.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "0.5": {
+              "dataset_rule": 0.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "1.0": {
+              "dataset_rule": 0.05,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            }
+          }
+        },
+        "without education": {
+          "calibrated_quantile": 0.99,
+          "calibrated_thresholds": {
+            "age": -0.019368684509729617,
+            "capital-gain": -0.40533687259832335,
+            "hours-per-week": -0.004571641704711205,
+            "capital-loss": -0.9348467557530545,
+            "fnlwgt": -0.008236127092842108,
+            "occupation": -0.0,
+            "native-country": -0.0,
+            "workclass": -0.0,
+            "marital-status": -0.0,
+            "relationship": -0.009524094077830236,
+            "race": -6.610476409909892e-05,
+            "sex": -0.005680923739363131
+          },
+          "false_alarms": {
+            "dataset_rule": 0.0,
+            "any_column_default": 0.88,
+            "any_column_calibrated": 0.04
+          },
+          "shifted": {
+            "0.1": {
+              "dataset_rule": 0.0,
+              "any_column_default": 0.76,
+              "any_column_calibrated": 0.07
+            },
+            "0.25": {
+              "dataset_rule": 0.0,
+              "any_column_default": 0.8,
+              "any_column_calibrated": 0.03
+            },
+            "0.5": {
+              "dataset_rule": 0.0,
+              "any_column_default": 0.83,
+              "any_column_calibrated": 0.08
+            },
+            "1.0": {
+              "dataset_rule": 0.01,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 0.18
+            }
+          }
+        }
+      },
+      "300": {
+        "reference_rows": 1000,
+        "methods": {
+          "education-num": "K-S p_value",
+          "age": "K-S p_value",
+          "capital-gain": "K-S p_value",
+          "hours-per-week": "K-S p_value",
+          "capital-loss": "K-S p_value",
+          "fnlwgt": "K-S p_value",
+          "education": "chi-square p_value",
+          "occupation": "chi-square p_value",
+          "native-country": "chi-square p_value",
+          "workclass": "chi-square p_value",
+          "marital-status": "chi-square p_value",
+          "relationship": "chi-square p_value",
+          "race": "chi-square p_value",
+          "sex": "Z-test p_value"
+        },
+        "column_false_alarms": {
+          "education-num": 0.005,
+          "age": 0.015,
+          "capital-gain": 0.0,
+          "hours-per-week": 0.03,
+          "capital-loss": 0.0,
+          "fnlwgt": 0.045,
+          "education": 0.085,
+          "occupation": 0.26,
+          "native-country": 0.955,
+          "workclass": 0.25,
+          "marital-status": 0.24,
+          "relationship": 0.12,
+          "race": 0.2,
+          "sex": 0.02
+        },
+        "all 14 columns": {
+          "calibrated_quantile": 0.99,
+          "calibrated_thresholds": {
+            "education-num": -0.12325132109723405,
+            "age": -0.011846077150875446,
+            "capital-gain": -0.2890312011367743,
+            "hours-per-week": -0.027445373871283252,
+            "capital-loss": -0.9561542816853874,
+            "fnlwgt": -0.006714043332455714,
+            "education": -0.0032831006966931482,
+            "occupation": -0.0,
+            "native-country": -0.0,
+            "workclass": -0.0,
+            "marital-status": -0.0,
+            "relationship": -6.788432937589956e-05,
+            "race": -3.6220034121260656e-05,
+            "sex": -0.01477682584141804
+          },
+          "false_alarms": {
+            "dataset_rule": 0.0,
+            "any_column_default": 0.99,
+            "any_column_calibrated": 0.11
+          },
+          "shifted": {
+            "0.1": {
+              "dataset_rule": 0.01,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "0.25": {
+              "dataset_rule": 0.04,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "0.5": {
+              "dataset_rule": 0.09,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "1.0": {
+              "dataset_rule": 0.19,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            }
+          }
+        },
+        "without education": {
+          "calibrated_quantile": 0.99,
+          "calibrated_thresholds": {
+            "age": -0.011846077150875446,
+            "capital-gain": -0.2890312011367743,
+            "hours-per-week": -0.027445373871283252,
+            "capital-loss": -0.9561542816853874,
+            "fnlwgt": -0.006714043332455714,
+            "occupation": -0.0,
+            "native-country": -0.0,
+            "workclass": -0.0,
+            "marital-status": -0.0,
+            "relationship": -6.788432937589956e-05,
+            "race": -3.6220034121260656e-05,
+            "sex": -0.01477682584141804
+          },
+          "false_alarms": {
+            "dataset_rule": 0.01,
+            "any_column_default": 0.99,
+            "any_column_calibrated": 0.085
+          },
+          "shifted": {
+            "0.1": {
+              "dataset_rule": 0.01,
+              "any_column_default": 0.98,
+              "any_column_calibrated": 0.06
+            },
+            "0.25": {
+              "dataset_rule": 0.01,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 0.06
+            },
+            "0.5": {
+              "dataset_rule": 0.01,
+              "any_column_default": 0.99,
+              "any_column_calibrated": 0.09
+            },
+            "1.0": {
+              "dataset_rule": 0.09,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 0.26
+            }
+          }
+        }
+      },
+      "1000": {
+        "reference_rows": 1000,
+        "methods": {
+          "education-num": "K-S p_value",
+          "age": "K-S p_value",
+          "capital-gain": "K-S p_value",
+          "hours-per-week": "K-S p_value",
+          "capital-loss": "K-S p_value",
+          "fnlwgt": "K-S p_value",
+          "education": "chi-square p_value",
+          "occupation": "chi-square p_value",
+          "native-country": "chi-square p_value",
+          "workclass": "chi-square p_value",
+          "marital-status": "chi-square p_value",
+          "relationship": "chi-square p_value",
+          "race": "chi-square p_value",
+          "sex": "Z-test p_value"
+        },
+        "column_false_alarms": {
+          "education-num": 0.0,
+          "age": 0.02,
+          "capital-gain": 0.0,
+          "hours-per-week": 0.075,
+          "capital-loss": 0.0,
+          "fnlwgt": 0.03,
+          "education": 0.26,
+          "occupation": 0.715,
+          "native-country": 1.0,
+          "workclass": 0.69,
+          "marital-status": 0.68,
+          "relationship": 0.38,
+          "race": 0.375,
+          "sex": 0.015
+        },
+        "all 14 columns": {
+          "calibrated_quantile": 0.99,
+          "calibrated_thresholds": {
+            "education-num": -0.21939649929677082,
+            "age": -0.06153429181321559,
+            "capital-gain": -0.34112475112661245,
+            "hours-per-week": -0.025633868930359294,
+            "capital-loss": -0.9136894237272155,
+            "fnlwgt": -0.029225323426275904,
+            "education": -0.0001531178806865112,
+            "occupation": -0.0,
+            "native-country": -0.0,
+            "workclass": -0.0,
+            "marital-status": -0.0,
+            "relationship": -5.718914978873165e-05,
+            "race": -5.045576013475313e-07,
+            "sex": -0.05039433678497307
+          },
+          "false_alarms": {
+            "dataset_rule": 0.055,
+            "any_column_default": 1.0,
+            "any_column_calibrated": 0.09
+          },
+          "shifted": {
+            "0.1": {
+              "dataset_rule": 0.15,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "0.25": {
+              "dataset_rule": 0.36,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "0.5": {
+              "dataset_rule": 0.52,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "1.0": {
+              "dataset_rule": 0.91,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            }
+          }
+        },
+        "without education": {
+          "calibrated_quantile": 0.99,
+          "calibrated_thresholds": {
+            "age": -0.06153429181321559,
+            "capital-gain": -0.34112475112661245,
+            "hours-per-week": -0.025633868930359294,
+            "capital-loss": -0.9136894237272155,
+            "fnlwgt": -0.029225323426275904,
+            "occupation": -0.0,
+            "native-country": -0.0,
+            "workclass": -0.0,
+            "marital-status": -0.0,
+            "relationship": -5.718914978873165e-05,
+            "race": -5.045576013475313e-07,
+            "sex": -0.05039433678497307
+          },
+          "false_alarms": {
+            "dataset_rule": 0.115,
+            "any_column_default": 1.0,
+            "any_column_calibrated": 0.085
+          },
+          "shifted": {
+            "0.1": {
+              "dataset_rule": 0.09,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 0.06
+            },
+            "0.25": {
+              "dataset_rule": 0.1,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 0.07
+            },
+            "0.5": {
+              "dataset_rule": 0.18,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 0.18
+            },
+            "1.0": {
+              "dataset_rule": 0.74,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 0.97
+            }
+          }
+        }
+      },
+      "3000": {
+        "reference_rows": 1000,
+        "methods": {
+          "education-num": "K-S p_value",
+          "age": "K-S p_value",
+          "capital-gain": "K-S p_value",
+          "hours-per-week": "K-S p_value",
+          "capital-loss": "K-S p_value",
+          "fnlwgt": "K-S p_value",
+          "education": "chi-square p_value",
+          "occupation": "chi-square p_value",
+          "native-country": "chi-square p_value",
+          "workclass": "chi-square p_value",
+          "marital-status": "chi-square p_value",
+          "relationship": "chi-square p_value",
+          "race": "chi-square p_value",
+          "sex": "Z-test p_value"
+        },
+        "column_false_alarms": {
+          "education-num": 0.0,
+          "age": 0.0,
+          "capital-gain": 0.0,
+          "hours-per-week": 0.05,
+          "capital-loss": 0.0,
+          "fnlwgt": 0.0,
+          "education": 0.835,
+          "occupation": 1.0,
+          "native-country": 1.0,
+          "workclass": 0.99,
+          "marital-status": 1.0,
+          "relationship": 0.915,
+          "race": 0.89,
+          "sex": 0.005
+        },
+        "all 14 columns": {
+          "calibrated_quantile": 0.99,
+          "calibrated_thresholds": {
+            "education-num": -0.4623882460451799,
+            "age": -0.1284751090213832,
+            "capital-gain": -0.3591815323214436,
+            "hours-per-week": -0.01986042695537959,
+            "capital-loss": -0.9842493510247037,
+            "fnlwgt": -0.07865112790393206,
+            "education": -7.863883484394648e-07,
+            "occupation": -0.0,
+            "native-country": -0.0,
+            "workclass": -0.0,
+            "marital-status": -0.0,
+            "relationship": -2.20663902474984e-08,
+            "race": -3.8399105172096345e-08,
+            "sex": -0.14873629997899673
+          },
+          "false_alarms": {
+            "dataset_rule": 0.685,
+            "any_column_default": 1.0,
+            "any_column_calibrated": 0.065
+          },
+          "shifted": {
+            "0.1": {
+              "dataset_rule": 0.84,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "0.25": {
+              "dataset_rule": 0.98,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "0.5": {
+              "dataset_rule": 0.93,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            },
+            "1.0": {
+              "dataset_rule": 1.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            }
+          }
+        },
+        "without education": {
+          "calibrated_quantile": 0.99,
+          "calibrated_thresholds": {
+            "age": -0.1284751090213832,
+            "capital-gain": -0.3591815323214436,
+            "hours-per-week": -0.01986042695537959,
+            "capital-loss": -0.9842493510247037,
+            "fnlwgt": -0.07865112790393206,
+            "occupation": -0.0,
+            "native-country": -0.0,
+            "workclass": -0.0,
+            "marital-status": -0.0,
+            "relationship": -2.20663902474984e-08,
+            "race": -3.8399105172096345e-08,
+            "sex": -0.14873629997899673
+          },
+          "false_alarms": {
+            "dataset_rule": 0.825,
+            "any_column_default": 1.0,
+            "any_column_calibrated": 0.05
+          },
+          "shifted": {
+            "0.1": {
+              "dataset_rule": 0.79,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 0.04
+            },
+            "0.25": {
+              "dataset_rule": 0.68,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 0.14
+            },
+            "0.5": {
+              "dataset_rule": 0.69,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 0.44
+            },
+            "1.0": {
+              "dataset_rule": 1.0,
+              "any_column_default": 1.0,
+              "any_column_calibrated": 1.0
+            }
+          }
+        }
+      }
+    }
+  }
+}

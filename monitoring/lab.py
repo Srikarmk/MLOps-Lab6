@@ -56,8 +56,8 @@ def monitoring_report(reference, current):
     classification quality preset, all with their tests.
 
     The tests carry Evidently's own pass/fail decisions. For drift they are needed because a score alone doesn't
-    say: for distances (used above 1,000 rows) a high score means drift, for p-values (used at 1,000 rows or
-    fewer) a low one does. Returns the evaluated report (save_html, save_json, dict).
+    say: for distances (used when the reference has more than 1,000 rows) a high score means drift, for
+    p-values (used when it has 1,000 or fewer) a low one does. Returns the evaluated report (save_html, save_json, dict).
     """
     report = Report([DataDriftPreset(columns=FEATURES), *(ValueDrift(column=c) for c in OUTPUT_COLUMNS),
                      ClassificationPreset()], include_tests=True)
