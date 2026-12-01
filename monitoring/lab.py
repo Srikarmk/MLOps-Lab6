@@ -51,7 +51,7 @@ def to_dataset(frame):
         numerical_columns=numerical, categorical_columns=categorical, classification=[classification]))
 
 
-def monitoring_report(reference, current):
+def monitoring_report(reference, current, timestamp=None):
     """Evidently's data drift preset on the features, drift of the label and the model's outputs, and its
     classification quality preset, all with their tests.
 
@@ -61,7 +61,7 @@ def monitoring_report(reference, current):
     """
     report = Report([DataDriftPreset(columns=FEATURES), *(ValueDrift(column=c) for c in OUTPUT_COLUMNS),
                      ClassificationPreset()], include_tests=True)
-    return report.run(current_data=to_dataset(current), reference_data=to_dataset(reference))
+    return report.run(current_data=to_dataset(current), reference_data=to_dataset(reference), timestamp=timestamp)
 
 
 def quality(frame):

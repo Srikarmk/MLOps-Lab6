@@ -1,0 +1,615 @@
+{
+  "settings": {
+    "days": 20,
+    "batch_rows": 1000,
+    "drift_start": 9,
+    "calibration_days": 200,
+    "target_false_alarms": 0.05
+  },
+  "limits": {
+    "inputs": {
+      "education-num": 0.0910672203548295,
+      "age": 0.10685465868103097,
+      "capital-gain": 0.10950751458199441,
+      "hours-per-week": 0.09065853921395002,
+      "capital-loss": 0.09324496548916195,
+      "fnlwgt": 0.10156661783262483,
+      "education": 0.06610139582765089,
+      "occupation": 0.07254971656114603,
+      "native-country": 0.11200478437234002,
+      "workclass": 0.05016940886407284,
+      "marital-status": 0.05540755099882844,
+      "relationship": 0.043788851055687715,
+      "race": 0.04182156894021526,
+      "sex": 0.032485650793680515
+    },
+    "inputs_quantile": 0.995,
+    "inputs_without_education": {
+      "age": 0.10685465868103097,
+      "capital-gain": 0.10950751458199441,
+      "hours-per-week": 0.09065853921395002,
+      "capital-loss": 0.09324496548916195,
+      "fnlwgt": 0.10156661783262483,
+      "occupation": 0.07254971656114603,
+      "native-country": 0.11200478437234002,
+      "workclass": 0.05016940886407284,
+      "marital-status": 0.05540755099882844,
+      "relationship": 0.043788851055687715,
+      "race": 0.04182156894021526,
+      "sex": 0.032485650793680515
+    },
+    "probability": 0.055254591294870786,
+    "accuracy": 0.8609749999999999,
+    "recall": 0.6792055428847882
+  },
+  "timeline": [
+    {
+      "day": 1,
+      "production_share": 0.0,
+      "true_positive_share": 0.271,
+      "accuracy": 0.879,
+      "recall": 0.7343173431734318,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": []
+      },
+      "calibrated": {
+        "inputs": [],
+        "inputs_without_education": [],
+        "probability_score": 0.013662888745669068,
+        "output": false,
+        "quality": [],
+        "inputs_dataset_test": false
+      }
+    },
+    {
+      "day": 2,
+      "production_share": 0.0,
+      "true_positive_share": 0.264,
+      "accuracy": 0.897,
+      "recall": 0.7537878787878788,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": []
+      },
+      "calibrated": {
+        "inputs": [],
+        "inputs_without_education": [],
+        "probability_score": 0.03435387288184587,
+        "output": false,
+        "quality": [],
+        "inputs_dataset_test": false
+      }
+    },
+    {
+      "day": 3,
+      "production_share": 0.0,
+      "true_positive_share": 0.265,
+      "accuracy": 0.884,
+      "recall": 0.7396226415094339,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": []
+      },
+      "calibrated": {
+        "inputs": [],
+        "inputs_without_education": [],
+        "probability_score": 0.023089916799815542,
+        "output": false,
+        "quality": [],
+        "inputs_dataset_test": false
+      }
+    },
+    {
+      "day": 4,
+      "production_share": 0.0,
+      "true_positive_share": 0.277,
+      "accuracy": 0.875,
+      "recall": 0.7472924187725631,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": []
+      },
+      "calibrated": {
+        "inputs": [],
+        "inputs_without_education": [],
+        "probability_score": 0.04394588128587263,
+        "output": false,
+        "quality": [],
+        "inputs_dataset_test": false
+      }
+    },
+    {
+      "day": 5,
+      "production_share": 0.0,
+      "true_positive_share": 0.256,
+      "accuracy": 0.881,
+      "recall": 0.71875,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": []
+      },
+      "calibrated": {
+        "inputs": [],
+        "inputs_without_education": [],
+        "probability_score": 0.03419539836370219,
+        "output": false,
+        "quality": [],
+        "inputs_dataset_test": false
+      }
+    },
+    {
+      "day": 6,
+      "production_share": 0.0,
+      "true_positive_share": 0.263,
+      "accuracy": 0.852,
+      "recall": 0.6920152091254753,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": []
+      },
+      "calibrated": {
+        "inputs": [],
+        "inputs_without_education": [],
+        "probability_score": 0.027961493820384847,
+        "output": false,
+        "quality": [
+          "accuracy"
+        ],
+        "inputs_dataset_test": false
+      }
+    },
+    {
+      "day": 7,
+      "production_share": 0.0,
+      "true_positive_share": 0.256,
+      "accuracy": 0.882,
+      "recall": 0.71875,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": []
+      },
+      "calibrated": {
+        "inputs": [],
+        "inputs_without_education": [],
+        "probability_score": 0.03107820284824684,
+        "output": false,
+        "quality": [],
+        "inputs_dataset_test": false
+      }
+    },
+    {
+      "day": 8,
+      "production_share": 0.0,
+      "true_positive_share": 0.271,
+      "accuracy": 0.882,
+      "recall": 0.7380073800738007,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": []
+      },
+      "calibrated": {
+        "inputs": [
+          "workclass"
+        ],
+        "inputs_without_education": [
+          "workclass"
+        ],
+        "probability_score": 0.017313567239028015,
+        "output": false,
+        "quality": [],
+        "inputs_dataset_test": true
+      }
+    },
+    {
+      "day": 9,
+      "production_share": 0.1,
+      "true_positive_share": 0.245,
+      "accuracy": 0.9,
+      "recall": 0.7591836734693878,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": []
+      },
+      "calibrated": {
+        "inputs": [
+          "education",
+          "occupation"
+        ],
+        "inputs_without_education": [
+          "occupation"
+        ],
+        "probability_score": 0.04126933046238026,
+        "output": false,
+        "quality": [],
+        "inputs_dataset_test": true
+      }
+    },
+    {
+      "day": 10,
+      "production_share": 0.2,
+      "true_positive_share": 0.264,
+      "accuracy": 0.868,
+      "recall": 0.7083333333333334,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": []
+      },
+      "calibrated": {
+        "inputs": [
+          "education-num",
+          "education"
+        ],
+        "inputs_without_education": [],
+        "probability_score": 0.025363399687912517,
+        "output": false,
+        "quality": [],
+        "inputs_dataset_test": true
+      }
+    },
+    {
+      "day": 11,
+      "production_share": 0.3,
+      "true_positive_share": 0.247,
+      "accuracy": 0.872,
+      "recall": 0.6356275303643725,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": []
+      },
+      "calibrated": {
+        "inputs": [
+          "education-num",
+          "education",
+          "occupation"
+        ],
+        "inputs_without_education": [
+          "occupation"
+        ],
+        "probability_score": 0.08514944426773871,
+        "output": true,
+        "quality": [
+          "recall"
+        ],
+        "inputs_dataset_test": true
+      }
+    },
+    {
+      "day": 12,
+      "production_share": 0.4,
+      "true_positive_share": 0.262,
+      "accuracy": 0.874,
+      "recall": 0.6297709923664122,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": []
+      },
+      "calibrated": {
+        "inputs": [
+          "education-num",
+          "education",
+          "occupation"
+        ],
+        "inputs_without_education": [
+          "occupation"
+        ],
+        "probability_score": 0.08998393728789446,
+        "output": true,
+        "quality": [
+          "recall"
+        ],
+        "inputs_dataset_test": true
+      }
+    },
+    {
+      "day": 13,
+      "production_share": 0.5,
+      "true_positive_share": 0.263,
+      "accuracy": 0.855,
+      "recall": 0.5893536121673004,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": [
+          "recall"
+        ]
+      },
+      "calibrated": {
+        "inputs": [
+          "education-num",
+          "education",
+          "occupation",
+          "workclass"
+        ],
+        "inputs_without_education": [
+          "occupation",
+          "workclass"
+        ],
+        "probability_score": 0.08808944724604816,
+        "output": true,
+        "quality": [
+          "accuracy",
+          "recall"
+        ],
+        "inputs_dataset_test": true
+      }
+    },
+    {
+      "day": 14,
+      "production_share": 0.6,
+      "true_positive_share": 0.242,
+      "accuracy": 0.846,
+      "recall": 0.5289256198347108,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": [
+          "recall",
+          "f1"
+        ]
+      },
+      "calibrated": {
+        "inputs": [
+          "education-num",
+          "education",
+          "occupation"
+        ],
+        "inputs_without_education": [
+          "occupation"
+        ],
+        "probability_score": 0.13305560838747568,
+        "output": true,
+        "quality": [
+          "accuracy",
+          "recall"
+        ],
+        "inputs_dataset_test": true
+      }
+    },
+    {
+      "day": 15,
+      "production_share": 0.7,
+      "true_positive_share": 0.237,
+      "accuracy": 0.856,
+      "recall": 0.5021097046413502,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": [
+          "recall",
+          "f1"
+        ]
+      },
+      "calibrated": {
+        "inputs": [
+          "education-num",
+          "age",
+          "education",
+          "occupation"
+        ],
+        "inputs_without_education": [
+          "age",
+          "occupation"
+        ],
+        "probability_score": 0.16905947128707619,
+        "output": true,
+        "quality": [
+          "accuracy",
+          "recall"
+        ],
+        "inputs_dataset_test": true
+      }
+    },
+    {
+      "day": 16,
+      "production_share": 0.8,
+      "true_positive_share": 0.244,
+      "accuracy": 0.846,
+      "recall": 0.47540983606557374,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": [
+          "recall",
+          "f1"
+        ]
+      },
+      "calibrated": {
+        "inputs": [
+          "education-num",
+          "education",
+          "occupation",
+          "native-country"
+        ],
+        "inputs_without_education": [
+          "occupation",
+          "native-country"
+        ],
+        "probability_score": 0.1783295299006145,
+        "output": true,
+        "quality": [
+          "accuracy",
+          "recall"
+        ],
+        "inputs_dataset_test": true
+      }
+    },
+    {
+      "day": 17,
+      "production_share": 0.9,
+      "true_positive_share": 0.238,
+      "accuracy": 0.863,
+      "recall": 0.46638655462184875,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": [
+          "recall",
+          "f1"
+        ]
+      },
+      "calibrated": {
+        "inputs": [
+          "education-num",
+          "age",
+          "education",
+          "occupation",
+          "native-country"
+        ],
+        "inputs_without_education": [
+          "age",
+          "occupation",
+          "native-country"
+        ],
+        "probability_score": 0.2026436086153706,
+        "output": true,
+        "quality": [
+          "recall"
+        ],
+        "inputs_dataset_test": true
+      }
+    },
+    {
+      "day": 18,
+      "production_share": 1.0,
+      "true_positive_share": 0.239,
+      "accuracy": 0.843,
+      "recall": 0.401673640167364,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": [
+          "recall",
+          "f1"
+        ]
+      },
+      "calibrated": {
+        "inputs": [
+          "education-num",
+          "age",
+          "education",
+          "occupation",
+          "native-country",
+          "relationship"
+        ],
+        "inputs_without_education": [
+          "age",
+          "occupation",
+          "native-country",
+          "relationship"
+        ],
+        "probability_score": 0.2248274822817058,
+        "output": true,
+        "quality": [
+          "accuracy",
+          "recall"
+        ],
+        "inputs_dataset_test": true
+      }
+    },
+    {
+      "day": 19,
+      "production_share": 1.0,
+      "true_positive_share": 0.229,
+      "accuracy": 0.84,
+      "recall": 0.3537117903930131,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": [
+          "recall",
+          "f1"
+        ]
+      },
+      "calibrated": {
+        "inputs": [
+          "education-num",
+          "age",
+          "hours-per-week",
+          "education",
+          "occupation",
+          "native-country",
+          "relationship"
+        ],
+        "inputs_without_education": [
+          "age",
+          "hours-per-week",
+          "occupation",
+          "native-country",
+          "relationship"
+        ],
+        "probability_score": 0.2562507510203399,
+        "output": true,
+        "quality": [
+          "accuracy",
+          "recall"
+        ],
+        "inputs_dataset_test": true
+      }
+    },
+    {
+      "day": 20,
+      "production_share": 1.0,
+      "true_positive_share": 0.207,
+      "accuracy": 0.846,
+      "recall": 0.34782608695652173,
+      "default": {
+        "dataset_drift": false,
+        "quality_tests_failed": [
+          "recall",
+          "f1"
+        ]
+      },
+      "calibrated": {
+        "inputs": [
+          "education-num",
+          "age",
+          "education",
+          "occupation",
+          "native-country",
+          "workclass",
+          "relationship"
+        ],
+        "inputs_without_education": [
+          "age",
+          "occupation",
+          "native-country",
+          "workclass",
+          "relationship"
+        ],
+        "probability_score": 0.26510121018893823,
+        "output": true,
+        "quality": [
+          "accuracy",
+          "recall"
+        ],
+        "inputs_dataset_test": true
+      }
+    }
+  ],
+  "alerts": {
+    "Evidently's dataset drift rule": {
+      "before_drift": [],
+      "first_after": null
+    },
+    "Evidently's default quality tests": {
+      "before_drift": [],
+      "first_after": 13
+    },
+    "calibrated inputs, all 14 columns": {
+      "before_drift": [
+        8
+      ],
+      "first_after": 9
+    },
+    "calibrated inputs, without education": {
+      "before_drift": [
+        8
+      ],
+      "first_after": 9
+    },
+    "calibrated output (probability drift)": {
+      "before_drift": [],
+      "first_after": 11
+    },
+    "calibrated quality (accuracy or recall)": {
+      "before_drift": [
+        6
+      ],
+      "first_after": 11
+    }
+  }
+}

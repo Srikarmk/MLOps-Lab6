@@ -10,7 +10,7 @@ The data is the Adult census data (48,842 people from the 1994 US census). As in
 - **git**, to clone the repository.
 - About 900 MB of disk for the packages, and an internet connection for the first run (the data is downloaded from OpenML, about 3 MB).
 
-No Evidently account is needed: the reports are saved as local files.
+No Evidently account is needed: the reports and the dashboard are saved locally.
 
 ## Setup
 
@@ -126,6 +126,77 @@ Drift caught (% of shifted batches that alarm) without the two education columns
 
 With the 1,000-row reference, the any-column rule at the default thresholds alarms on 89% to 100% of no-drift batches at every batch size, and Evidently's dataset rule on 68% at 3,000 rows. Calibrated, the false alarms are 4% to 11%, and it catches less: a batch entirely from production, without the education columns, alarms 18% of the time at 100 rows and 26% at 300, against 55% and 100% with the larger reference.
 
+## Monitor the model day by day
+
+```bash
+python -m monitoring.stream
+```
+
+This puts the monitoring to work on a stream of production data, the way it would run in production: one batch a day, each checked and stored, with alerts. It takes about a minute (`--quick` checks it runs in about 30 seconds).
+
+1. **The stream:** 20 days of 1,000 people each, the batch size step 3 recommends. Days 1 to 8 come from the same people as the reference. From day 9, a growing share comes from production: 10% on day 9, 20% on day 10, and so on up to 100% from day 18.
+2. **The no-drift days** are drawn from the training rows. A model scores rows it was trained on better than new ones (accuracy 0.925 against 0.887), so their predictions are **out-of-fold**: each fifth of the training rows is scored by a model trained on the other four fifths. Those score like new data: accuracy 0.880 and recall 0.736, against 0.887 and 0.746 on the held-out rows.
+3. **Alert limits** are set on 200 separate no-drift days, each to alarm on about 5% of them:
+   - **inputs:** any of the 14 columns above its own threshold, calibrated as in step 3 (and, recorded alongside, any of the 12 without the education columns)
+   - **output:** drift of the model's predicted probability (no labels needed)
+   - **quality:** accuracy or recall below the range seen on no-drift days (each at its 2.5th percentile, since either one alarms)
+4. **Every day is checked twice,** with Evidently's defaults (as in `python -m monitoring`) and with the calibrated limits written into Evidently's own tests, and both reports are stored in a local Evidently workspace, `workspace/` (about 35 MB).
+
+You should see:
+
+```text
+Reference: 4,247 held-out rows; no-drift days from 9,908 training rows (out-of-fold predictions); production: 34,687 rows
+
+==> Setting the alert limits on 200 no-drift days
+Inputs: each column's 99.50% quantile; output: probability drift above 0.0553; quality: accuracy below 0.8610 or recall below 0.6792
+
+==> 20 days of 1,000 rows; production rows from day 9
+day  prod accuracy recall  defaults: dataset / quality   calibrated: inputs (without education) / output / quality
+  1    0%   0.8790 0.7343  - / -                         - (-) / - / -
+  2    0%   0.8970 0.7538  - / -                         - (-) / - / -
+  3    0%   0.8840 0.7396  - / -                         - (-) / - / -
+  4    0%   0.8750 0.7473  - / -                         - (-) / - / -
+  5    0%   0.8810 0.7188  - / -                         - (-) / - / -
+  6    0%   0.8520 0.6920  - / -                         - (-) / - / accuracy
+  7    0%   0.8820 0.7188  - / -                         - (-) / - / -
+  8    0%   0.8820 0.7380  - / -                         1 (1) / - / -
+  9   10%   0.9000 0.7592  - / -                         2 (1) / - / -
+ 10   20%   0.8680 0.7083  - / -                         2 (-) / - / -
+ 11   30%   0.8720 0.6356  - / -                         3 (1) / DRIFT / recall
+ 12   40%   0.8740 0.6298  - / -                         3 (1) / DRIFT / recall
+ 13   50%   0.8550 0.5894  - / recall                    4 (2) / DRIFT / accuracy, recall
+ 14   60%   0.8460 0.5289  - / recall, f1                3 (1) / DRIFT / accuracy, recall
+ 15   70%   0.8560 0.5021  - / recall, f1                4 (2) / DRIFT / accuracy, recall
+ 16   80%   0.8460 0.4754  - / recall, f1                4 (2) / DRIFT / accuracy, recall
+ 17   90%   0.8630 0.4664  - / recall, f1                5 (3) / DRIFT / recall
+ 18  100%   0.8430 0.4017  - / recall, f1                6 (4) / DRIFT / accuracy, recall
+ 19  100%   0.8400 0.3537  - / recall, f1                7 (5) / DRIFT / accuracy, recall
+ 20  100%   0.8460 0.3478  - / recall, f1                7 (5) / DRIFT / accuracy, recall
+
+==> Alerts: on no-drift days (false alarms), and the first day from day 9 on
+Evidently's dataset drift rule           no-drift days: none       first from day 9: never
+Evidently's default quality tests        no-drift days: none       first from day 9: 13
+calibrated inputs, all 14 columns        no-drift days: 8          first from day 9: 9
+calibrated inputs, without education     no-drift days: 8          first from day 9: 9
+calibrated output (probability drift)    no-drift days: none       first from day 9: 11
+calibrated quality (accuracy or recall)  no-drift days: 6          first from day 9: 11
+
+Saved runs/<date-time>-stream/stream.json, and the 40 reports to the Evidently workspace in workspace/ (projects: Adult income model: Evidently defaults, Adult income model: calibrated alerts)
+Browse them: evidently ui --workspace workspace   then open http://localhost:8000
+```
+
+In the table, `inputs` is the number of columns over their thresholds, and the number in brackets counts only the 12 columns without education. The stream's results are also in [results/stream.json](results/stream.json).
+
+Browse the stored days in Evidently's own interface:
+
+```bash
+evidently ui --workspace workspace
+```
+
+then open http://localhost:8000 (press Ctrl+C in the terminal to stop it). There are two projects, one per check. Each has a dashboard of the days over time, and the full report and tests of every day under **Reports**. The calibrated project's dashboard:
+
+![Evidently dashboard: drifted input columns, drift of the predicted probability, and accuracy and recall over the 20 days](results/dashboard.jpg)
+
 ## Findings
 
 **The drift (from the original lab's report):**
@@ -148,6 +219,13 @@ With the 1,000-row reference, the any-column rule at the default thresholds alar
 - **A larger reference catches more.** A whole batch from production, without the education columns, is caught 100% of the time at 300 rows with the 4,247-row reference, and 26% with the 1,000-row one.
 - **So the monitoring setup is:** the full 4,247-row reference, batches of at least 1,000 rows, thresholds calibrated per column for that batch size, and an alarm when any column crosses its threshold.
 
+**Monitoring day by day** (`python -m monitoring.stream`):
+- **Evidently's defaults were late or silent.** The dataset drift rule never fired, not even on the last three days, which came entirely from production. The ±20% quality tests first failed on day 13, half production, when recall had already fallen from 0.73 on day 1 to 0.59.
+- **The model's output warned as early as its quality did, without labels.** Drift of the predicted probability fired from day 11 (30% production), the same day as the calibrated quality alert, and never on the 8 no-drift days. In production, labels arrive late or never, so this is the alert that would actually come first.
+- **The input alert's early warning is the education giveaway.** It fired from day 9, but on `education`. Without the education columns it fired on day 9 too (`occupation`), but also on day 8 with no drift (`workclass`), and not on day 10, so day 9 can't be told apart from chance. It fired every day from day 11.
+- **Accuracy hides the damage.** Over the 20 days accuracy only fell from about 0.88 to 0.84, while recall fell from 0.73 to 0.35. On the dashboard the accuracy line is nearly flat.
+- **Each alert costs false alarms, and they add up.** On the 8 no-drift days there was one false input alert (day 8) and one false quality alert (day 6, accuracy 0.852). At about 5% each, three alerts together would alarm on about one no-drift day in seven.
+
 ## What changed from the original lab
 
 | Problem in the original | Change |
@@ -160,3 +238,4 @@ With the 1,000-row reference, the any-column rule at the default thresholds alar
 | Only the data is monitored: no model, so no way to tell whether the drift matters | A model is trained on part of the reference data, and the report adds drift of its outputs and its classification quality, against reference data it hasn't seen (step 2) |
 | The target (`class`) is monitored as an input | The target is monitored on its own, next to the model's predicted share |
 | The default thresholds and rules are used as they are, with no idea how often they raise false alarms | `python -m monitoring.calibrate` measures false alarms and drift caught for three alarm rules, two reference sizes and four batch sizes, and calibrates per-column thresholds on separate no-drift batches (step 3) |
+| A single report, run once by hand in a notebook | `python -m monitoring.stream` checks a 20-day stream of production batches with calibrated alerts written as Evidently tests, and stores every day in a local Evidently workspace with a dashboard, browsed with `evidently ui` (step 4) |
