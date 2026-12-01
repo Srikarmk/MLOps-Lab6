@@ -1,0 +1,6 @@
+# Python 3.10 to 3.13 (Evidently 0.7.23 needs 3.10 or newer). Tested on Python 3.12.
+evidently==0.7.23
+# Evidently, even 0.7.23, fails to import with pandas 3 (it imports a pandas function that pandas 3 removed)
+pandas==2.3.3
+numpy==2.5.5
+scikit-learn==1.9.1
