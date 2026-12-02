@@ -145,8 +145,8 @@ def calibrated_report(reference, current, limits, timestamp=None):
 
 
 def check_day(day, batch, limits):
-    timestamp = FIRST_DAY + timedelta(days=day - 1)
     """Both checks of one day, and what each alerted on."""
+    timestamp = FIRST_DAY + timedelta(days=day - 1)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
         default = monitoring_report(_state["reference"], batch, timestamp)

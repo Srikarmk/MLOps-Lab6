@@ -197,6 +197,127 @@ then open http://localhost:8000 (press Ctrl+C in the terminal to stop it). There
 
 ![Evidently dashboard: drifted input columns, drift of the predicted probability, and accuracy and recall over the 20 days](results/dashboard.jpg)
 
+## Does drift mean the model got worse?
+
+```bash
+python -m monitoring.impact
+```
+
+Step 4 raises alarms on drift. An alarm is only worth acting on if the drift hurts the model, and some drift that hurts the model never shows in the inputs. This checks 472 batches of 1,000 rows, with five kinds of drift, against the model's actual quality. It takes about a minute plugged in (`--quick` checks it runs).
+
+1. **Five kinds of batch,** each with drift at three strengths (weak, medium, strong):
+   - **no drift** (40 batches), drawn like step 4's no-drift days
+   - **covariate shift** (252): the people change, but the link between them and their income doesn't. Rows are resampled so that one column shifts: numbers toward high or low values, and categories toward the one with the highest or lowest share of high incomes (for `education`, `Prof-school` or `9th`). That's each of the 14 columns, in both directions, 3 batches each.
+   - **a broken feature** (90): a bug upstream corrupts one column in 25%, 50% or all of the rows, and the model scores the corrupted rows. The bugs: `education-num` off by one, `native-country` lost and filled in as `Unknown`, and `capital-gain` lost (set to 0).
+   - **concept drift** (60): the people don't change, the link does. Of the people near the model's line, 10%, 20% or 40% move across it: either incomes rise (people under $50K with a predicted probability between 0.2 and 0.5 go over it) or they fall (people over $50K with 0.5 to 0.8 go under).
+   - **the lab's own shift** (30): 25%, 50% or 100% of the rows come from production.
+2. **Harmed** means the batch's actual accuracy or recall is below the calibrated quality limits from step 4. They're set again here on 200 no-drift batches: accuracy below 0.861 or recall below 0.679.
+3. **Four alarms that need no labels** are compared as warnings of harm:
+   - **inputs:** step 4's any-column input alarm, also counted without the education columns
+   - **output:** step 4's probability drift alarm
+   - **estimated quality:** the model's quality estimated from its own confidence. If its probabilities are right, a prediction made with probability *p* is right with probability *p*. So the expected accuracy is the mean of max(*p*, 1 − *p*), and the expected recall is the sum of *p* over the predicted positives divided by the sum of all *p*. The model is a little overconfident: it estimates its accuracy at 0.894 when it is 0.879. So, like the other alarms, this one uses limits set on no-drift batches, and it is judged on how well its changes match the actual changes.
+4. **Predictions first.** What each kind of drift would do was written down before the first full run, and checked against the results (below).
+
+No-drift and covariate shift batches come from the training rows with out-of-fold predictions (as in step 4). A row with a broken feature is scored again by the same out-of-fold model, so it too is scored like new data.
+
+You should see:
+
+```text
+Reference: 4,247 held-out rows; no-drift batches from 9,908 training rows (out-of-fold predictions); production: 34,687 rows
+
+==> Setting the alert limits on 200 no-drift batches
+No-drift batches: accuracy 0.879 (estimated 0.894), recall 0.734 (estimated 0.765)
+Harmed: accuracy below 0.861 or recall below 0.679. Estimate alarms: estimated accuracy below 0.886 or recall below 0.735
+
+==> Checking 472 batches of 1,000 rows
+
+% of batches each alert fires on, and the change in actual quality from no-drift batches
+no drift:
+  scenario                     strength inputs no edu output estim. HARMED  accuracy  recall
+  no drift                     -            2%     2%     8%     8%     8%    +0.001  +0.001
+broken feature:
+  scenario                     strength inputs no edu output estim. HARMED  accuracy  recall
+  capital-gain lost            weak        10%    10%     0%    20%     0%    -0.005  -0.019
+  capital-gain lost            medium      20%    20%    40%    30%    30%    -0.006  -0.040
+  capital-gain lost            strong     100%   100%    80%   100%    80%    -0.021  -0.080
+  education-num off by one     weak        20%    10%     0%    10%     0%    +0.005  +0.015
+  education-num off by one     medium     100%    20%     0%     0%     0%    +0.002  +0.009
+  education-num off by one     strong     100%    50%    10%    20%     0%    -0.002  -0.014
+  native-country lost          weak       100%   100%    10%    20%     0%    +0.002  +0.005
+  native-country lost          medium     100%   100%     0%    10%    10%    +0.000  +0.005
+  native-country lost          strong     100%   100%     0%    50%     0%    +0.004  +0.017
+concept drift:
+  scenario                     strength inputs no edu output estim. HARMED  accuracy  recall
+  incomes fall                 weak        10%    10%    10%    10%    10%    -0.003  +0.007
+  incomes fall                 medium      10%    10%     0%    10%    20%    -0.013  -0.024
+  incomes fall                 strong       0%     0%    20%    10%    90%    -0.022  -0.031
+  incomes rise                 weak         0%     0%     0%    10%    10%    -0.005  -0.017
+  incomes rise                 medium       0%     0%    10%    10%    30%    -0.015  -0.044
+  incomes rise                 strong      10%    10%     0%     0%    80%    -0.024  -0.072
+lab's shift:
+  scenario                     strength inputs no edu output estim. HARMED  accuracy  recall
+  rows from production         weak       100%    40%    30%    70%    50%    -0.006  -0.056
+  rows from production         medium     100%    90%   100%   100%   100%    -0.021  -0.173
+  rows from production         strong     100%   100%   100%   100%   100%    -0.032  -0.363
+covariate shift (14 columns x 2 directions, by strength):
+  scenario                     strength inputs no edu output estim. HARMED  accuracy  recall
+  all columns                  weak        92%    88%    61%    29%    18%    +0.002  +0.002
+  all columns                  medium     100%    98%    83%    49%    30%    +0.006  +0.001
+  all columns                  strong     100%   100%    89%    71%    49%    +0.011  -0.012
+  strong covariate shifts that harm the model most often, and the input alarms they raise:
+    education-num down         harmed 100%, inputs 100%, recall -0.466
+    marital-status down        harmed 100%, inputs 100%, recall -0.171
+    age down                   harmed 100%, inputs 100%, recall -0.120
+    hours-per-week down        harmed 100%, inputs 100%, recall -0.092
+    hours-per-week up          harmed 100%, inputs 100%, recall +0.049
+    marital-status up          harmed 100%, inputs 100%, recall +0.060
+  strong covariate shifts the input alarm always flags but that never harm the model: 9 of 28
+
+==> Each label-free alarm as a predictor of harm: all drift (432 batches, 142 harmed)
+alarm                              alarms of which harmed harmed batches caught no-drift false alarms
+inputs (any column)                   343             34%                   82%                    2%
+inputs, without education             317             35%                   78%                    2%
+output (probability drift)            237             46%                   77%                    8%
+estimated quality (no labels)         183             61%                   78%                    8%
+
+==> Each label-free alarm as a predictor of harm: covariate shift (252 batches, 81 harmed)
+alarm                              alarms of which harmed harmed batches caught no-drift false alarms
+inputs (any column)                   245             33%                  100%                    2%
+inputs, without education             240             33%                   99%                    2%
+output (probability drift)            196             40%                   96%                    8%
+estimated quality (no labels)         125             59%                   91%                    8%
+(actual quality alarms on no-drift batches:   8%)
+
+==> How far the estimate's change is from the actual change (mean absolute error), by kind of drift
+no drift         accuracy 0.006   recall 0.016
+covariate shift  accuracy 0.007   recall 0.018
+broken feature   accuracy 0.008   recall 0.021
+concept drift    accuracy 0.016   recall 0.033
+lab's shift      accuracy 0.014   recall 0.031
+
+==> Rank correlation (Spearman) with the actual fall in recall
+covariate shift  drifted columns -0.04   probability drift -0.10   estimated fall +0.91
+all drift        drifted columns -0.10   probability drift -0.04   estimated fall +0.83
+
+Saved runs/<date-time>-impact/impact.json and runs/<date-time>-impact/impact.png
+```
+
+The results are also in [results/impact.json](results/impact.json), with every batch. Each dot below is one batch: how much its recall changed against each label-free signal.
+
+![Change in actual recall against drifted input columns, drift of the predicted probability, and the change in estimated recall, for each batch](results/impact.png)
+
+The predictions, written before the first full run:
+
+| Prediction | Result |
+|---|---|
+| Covariate shift: the input alarm fires on most batches, and fewer than half of its alarms are on harmed batches | **Held.** It fired on 92% to 100% of batches, and 33% of its alarms were on harmed batches. |
+| Broken columns the model barely uses (`education-num`, `native-country`): the input alarm fires on nearly all of them, and about 5% are harmed | **Held** at medium and full strength: the input alarm fired on 100% and 0% to 10% were harmed. With a quarter of the rows off by one, `education-num` alarmed on only 20%. |
+| `capital-gain` lost: harmful, and the input alarm fires | **Partly.** With every row broken, the alarm fired on 100% and 80% were harmed. With half the rows broken, 30% were harmed but the input alarm caught only 20%. |
+| Concept drift: input and output alarms stay near their false-alarm rate, quality falls, and the estimate misses it | **Held.** At full strength, 80% to 90% of batches were harmed. The label-free alarms fired on 0% to 20%. |
+| The output alarm is more precise about harm than the input alarm | **Held:** 46% of its alarms were on harmed batches, against 34%. |
+| Covariate shift: the estimate's changes track the actual ones (accuracy within 0.015 on average), and its alarms match harm better than the input alarm's | **Held:** its mean error was 0.007. 59% of its alarms were on harmed batches, against 33%, though it caught 91% of harmed batches to the input alarm's 100%. |
+| The lab's shift: the estimate misses part of the fall in recall, because the model is wrong about education levels it never saw without knowing it | **Failed.** With every row from production, recall fell 0.363 and the estimate saw a fall of 0.337. Its error, 0.026, was the same as for `capital-gain` lost in every row. With `education` missing, the model's confidence falls too, so the estimate sees it. |
+
 ## Findings
 
 **The drift (from the original lab's report):**
@@ -226,6 +347,16 @@ then open http://localhost:8000 (press Ctrl+C in the terminal to stop it). There
 - **Accuracy hides the damage.** Over the 20 days accuracy only fell from about 0.88 to 0.84, while recall fell from 0.73 to 0.35. On the dashboard the accuracy line is nearly flat.
 - **Each alert costs false alarms, and they add up.** On the 8 no-drift days there was one false input alert (day 8) and one false quality alert (day 6, accuracy 0.852). At about 5% each, three alerts together would alarm on about one no-drift day in seven.
 
+**Drift against harm** (`python -m monitoring.impact`):
+- **Most drift alarms aren't about harm.** Under covariate shift the input alarm fired on 245 of 252 batches, and only a third of them were harmed. 9 of the 28 strongest shifts raised the alarm every time and never harmed the model, `fnlwgt` in either direction among them.
+- **How much drift there is says nothing about whether quality falls.** Across the covariate shifts, the rank correlation with the fall in recall is −0.04 for the number of drifted columns and −0.10 for the drift of the predicted probability. Drift can make the model's job easier or harder. Shifting toward high capital gains raised recall by 0.20; shifting toward low `education-num` cut it by 0.47 while accuracy *rose* 0.07, because those people mostly earn less. The input alarm fired on every batch of both.
+- **A broken feature is only harmful if the model uses it.** `education-num` off by one and `native-country` lost set off the input alarm on nearly every batch at medium and full strength, and harmed almost none. `capital-gain` lost was harmful, but with half the rows broken the input alarm caught only 20% of batches, because most people have no capital gains to lose.
+- **Concept drift is invisible without labels.** The inputs and the model's outputs don't change, so neither alarm fires. At full strength 80% to 90% of batches were harmed, and the label-free alarms fired on 0% to 20% of them. Only quality measured on labels catches it.
+- **The model's own confidence is the best label-free warning.** The estimated fall in recall has a rank correlation of 0.91 with the actual fall under covariate shift (0.83 over all drift). 61% of its alarms were on harmed batches, against 34% for the input alarm and 46% for the output alarm, and it caught 78% of harmed batches, as many as the others (77% to 82%). It even saw the lab's shift: with every row from production, it saw a fall in recall of 0.337 of the actual 0.363.
+- **Use the estimate's changes, not its value.** The model is overconfident by 1.5 points of accuracy and 3 points of recall even without drift, so the estimate's limits are set on no-drift batches like any other alarm's. It relies on the model's probabilities staying right, which is exactly what concept drift breaks, so it can't replace labels.
+- **So the alerts that matter are estimated quality without labels, and actual quality once labels arrive.** Input drift is better used to explain an alert (which column moved) than to raise one.
+- **Evidently errors out when a column arrives entirely empty.** In version 0.7.23, a column with every value missing makes the whole report fail ("An empty column ... was provided for drift calculation"), instead of reporting the strongest drift there is. A monitoring job has to catch that error and treat it as an alert. The lab's "native-country lost" bug fills the column in as `Unknown` for this reason.
+
 ## What changed from the original lab
 
 | Problem in the original | Change |
@@ -239,3 +370,4 @@ then open http://localhost:8000 (press Ctrl+C in the terminal to stop it). There
 | The target (`class`) is monitored as an input | The target is monitored on its own, next to the model's predicted share |
 | The default thresholds and rules are used as they are, with no idea how often they raise false alarms | `python -m monitoring.calibrate` measures false alarms and drift caught for three alarm rules, two reference sizes and four batch sizes, and calibrates per-column thresholds on separate no-drift batches (step 3) |
 | A single report, run once by hand in a notebook | `python -m monitoring.stream` checks a 20-day stream of production batches with calibrated alerts written as Evidently tests, and stores every day in a local Evidently workspace with a dashboard, browsed with `evidently ui` (step 4) |
+| Drift is treated as the problem, with no check of whether it hurts the model | `python -m monitoring.impact` checks 472 batches with five kinds of drift (covariate shift, broken features, concept drift, the lab's shift, none) against the model's actual quality, and adds an alarm on quality estimated from the model's own confidence, without labels (step 5) |
