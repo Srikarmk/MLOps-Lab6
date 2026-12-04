@@ -367,11 +367,9 @@ def pct(value):
     return "  -" if value != value else f"{value:4.0%}"
 
 
-def main(argv=None):
-    args = parse_args(argv)
-    run_dir = Path(args.runs_dir) / (datetime.now().strftime("%Y%m%d-%H%M%S") + "-impact")
-    run_dir.mkdir(parents=True)
-
+def build_state():
+    """Everything the batches are made from: the scored reference and production rows, the training rows with
+    out-of-fold predictions, the five fold models, and the category each categorical covariate shift moves toward."""
     reference, production = split_by_education(load_adult())
     train, held_out = split_reference(reference)
     model = train_model(train)
@@ -384,12 +382,20 @@ def main(argv=None):
                 rate=lambda t: (t == POSITIVE).mean(), share=lambda t: len(t) / len(train))
             common = shares[shares["share"] >= MIN_CATEGORY_SHARE]["rate"]
             categories[column] = {"up": str(common.idxmax()), "down": str(common.idxmin())}
-    state = {"reference": add_predictions(model, held_out), "production": add_predictions(model, production),
-             "no_drift": score(train, out_of_fold_probability(models, fold, train)),
-             "models": models, "fold": fold, "categories": categories}
+    return {"reference": add_predictions(model, held_out), "production": add_predictions(model, production),
+            "no_drift": score(train, out_of_fold_probability(models, fold, train)),
+            "models": models, "fold": fold, "categories": categories}
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    run_dir = Path(args.runs_dir) / (datetime.now().strftime("%Y%m%d-%H%M%S") + "-impact")
+    run_dir.mkdir(parents=True)
+
+    state = build_state()
     _state.update(state)
-    print(f"Reference: {len(held_out):,} held-out rows; no-drift batches from {len(train):,} training rows "
-          f"(out-of-fold predictions); production: {len(production):,} rows")
+    print(f"Reference: {len(state['reference']):,} held-out rows; no-drift batches from {len(state['no_drift']):,} "
+          f"training rows (out-of-fold predictions); production: {len(state['production']):,} rows")
 
     print(f"\n==> Setting the alert limits on {args.calibration_batches} no-drift batches")
     with ProcessPoolExecutor(max_workers=args.workers, initializer=init_worker, initargs=(state,)) as pool:
@@ -465,7 +471,7 @@ def main(argv=None):
                            "batches": args.batches, "target_false_alarms": TARGET_FALSE_ALARMS,
                            "numeric_tilt": NUMERIC_TILT, "category_factor": CATEGORY_FACTOR,
                            "affected_share": AFFECTED_SHARE, "moved_share": MOVED_SHARE, "near_line": NEAR_LINE,
-                           "production_share": PRODUCTION_SHARE, "categories": categories},
+                           "production_share": PRODUCTION_SHARE, "categories": state["categories"]},
               "limits": limits, "baseline": baseline, "families": families, "predictors": predictors,
               "correlations": correlations, "scenarios": table, "batches": results}
     (run_dir / "impact.json").write_text(json.dumps(output, indent=2))

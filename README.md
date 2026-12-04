@@ -4,15 +4,28 @@ This lab monitors a model in production with [Evidently](https://www.evidentlyai
 
 The data is the Adult census data (48,842 people from the 1994 US census). As in the original, the "production" data is the people with the three most common education levels (some college, high school, bachelor's degree), and the reference data is everyone else. The model predicts whether a person's income is over $50K.
 
+## Contents
+
+- [Prerequisites](#prerequisites) and [Setup](#setup)
+- [Run the whole lab in one command](#run-the-whole-lab-in-one-command)
+- The steps, each a command: [the report](#run-the-report), [calibrate the drift check](#calibrate-the-drift-check), [monitor the model day by day](#monitor-the-model-day-by-day), [does drift mean the model got worse?](#does-drift-mean-the-model-got-worse)
+- [Tests](#tests)
+- [Findings](#findings)
+- [What changed from the original lab](#what-changed-from-the-original-lab)
+- [Project layout](#project-layout) and [Troubleshooting](#troubleshooting)
+
 ## Prerequisites
 
 - **Python 3.10 to 3.13** (Evidently 0.7.23 needs 3.10 or newer; tested on 3.12). Check with `python3 --version`. To install 3.12 on macOS: `brew install python@3.12`; on Ubuntu: `sudo apt install python3.12 python3.12-venv`; on Windows, the installer from [python.org](https://www.python.org/downloads/).
 - **git**, to clone the repository.
+- **bash**, for `run_lab.sh`: built into macOS and Linux. On Windows, use WSL 2 or Git Bash, or run the steps one by one.
 - About 900 MB of disk for the packages, and an internet connection for the first run (the data is downloaded from OpenML, about 3 MB).
 
 No Evidently account is needed: the reports and the dashboard are saved locally.
 
 ## Setup
+
+`run_lab.sh` ([next section](#run-the-whole-lab-in-one-command)) does all of this for you. To set up by hand:
 
 ```bash
 git clone https://github.com/Srikarmk/MLOps-Lab6.git
@@ -22,9 +35,26 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-The pinned versions are in [requirements.txt](requirements.txt): Evidently 0.7.23, pandas 2.3.3, NumPy 2.5.5, scikit-learn 1.9.1 and matplotlib 3.11.2.
+The pinned versions are in [requirements.txt](requirements.txt): Evidently 0.7.23, pandas 2.3.3, NumPy 2.5.5, scikit-learn 1.9.1, matplotlib 3.11.2 and pytest 9.2.0.
 
-## Run
+## Run the whole lab in one command
+
+```bash
+git clone https://github.com/Srikarmk/MLOps-Lab6.git
+cd MLOps-Lab6
+./run_lab.sh
+```
+
+`run_lab.sh` runs every stage and stops at the first failure:
+
+1. finds Python 3.10 to 3.13 and creates `.venv` (only the first time; to choose the Python, `PYTHON=/path/to/python3.12 ./run_lab.sh`)
+2. installs the pinned packages
+3. runs the [tests](#tests)
+4. runs each step in turn: [the report](#run-the-report), [the calibration](#calibrate-the-drift-check), [the day-by-day stream](#monitor-the-model-day-by-day) and [drift against quality](#does-drift-mean-the-model-got-worse)
+
+The first install takes about a minute, and the run about 9 minutes after it. `./run_lab.sh --quick` runs a short version of every step in about 3 minutes. Keep the computer plugged in: on battery, a laptop can slow the parallel steps down many times over (one step took 26 minutes on battery and 1 minute plugged in). The full run's output should match the "You should see" blocks below (the quick run's numbers differ), and each step's results are saved in `runs/`.
+
+## Run the report
 
 ```bash
 python -m monitoring
@@ -87,7 +117,7 @@ Open `report.html` in a browser for Evidently's full report: each column's distr
 python -m monitoring.calibrate
 ```
 
-A drift check is only useful if its alarms mean something, so this measures how often it raises one when nothing has drifted (false alarms), and how much drift it catches. It takes about 3 minutes on an 18-core laptop, spread over all cores (`--workers` sets how many), and longer with fewer cores; `--quick` checks it runs in about 10 seconds.
+A drift check is only useful if its alarms mean something, so this measures how often it raises one when nothing has drifted (false alarms), and how much drift it catches. It takes 3 to 5 minutes on an 18-core laptop, spread over all cores (`--workers` sets how many), and longer with fewer cores; `--quick` checks it runs in about 10 seconds.
 
 Evidently picks each column's method from the size of the **reference** data, not the batch: with more than 1,000 reference rows, a distance (Wasserstein or Jensen-Shannon, drift at 0.1 or above); with 1,000 or fewer, a statistical test (Kolmogorov-Smirnov, chi-square or a z-test, drift when the p-value is below 0.05). So it measures two references: the lab's 4,247 held-out rows ("distance"), and a 1,000-row sample of them ("p-value"). For each, at batch sizes of 100, 300, 1,000 and 3,000 rows, it checks the 14 input columns of:
 - **no-drift batches:** random rows from the training data, which comes from the same people as the reference. There are two sets of 200: one to calibrate thresholds on, and one to measure false alarms on, so the calibrated thresholds are never scored on the batches they were set from.
@@ -318,6 +348,19 @@ The predictions, written before the first full run:
 | Covariate shift: the estimate's changes track the actual ones (accuracy within 0.015 on average), and its alarms match harm better than the input alarm's | **Held:** its mean error was 0.007. 59% of its alarms were on harmed batches, against 33%, though it caught 91% of harmed batches to the input alarm's 100%. |
 | The lab's shift: the estimate misses part of the fall in recall, because the model is wrong about education levels it never saw without knowing it | **Failed.** With every row from production, recall fell 0.363 and the estimate saw a fall of 0.337. Its error, 0.026, was the same as for `capital-gain` lost in every row. With `education` missing, the model's confidence falls too, so the estimate sees it. |
 
+## Tests
+
+```bash
+python -m pytest
+```
+
+26 tests in [tests/](tests), about a minute. They check:
+- **the data and the model:** the original lab's split (14,155 reference and 34,687 production rows), the stratified held-out reference, the predictions, and that production's education levels are scored as missing
+- **the report:** that data with a column that isn't described is refused, that a p-value test flags drift by a *low* score, that a column missing from the report is an error, and that `python -m monitoring` prints exactly what this README shows
+- **the calibration:** that calibrated thresholds alarm on the target share of no-drift batches (and keep it on separate ones), Evidently's dataset rule, and a quick end-to-end run
+- **the stream:** the production share by day, that out-of-fold predictions score training rows like new data, the alert limits, and that a rerun replaces the workspace's projects instead of adding more
+- **the kinds of drift:** that the confidence-based estimate is right when the probabilities are, that covariate shift only resamples rows, that a broken feature changes only its column, that concept drift changes only labels near the line, that Evidently errors on an entirely missing column, and a quick end-to-end run
+
 ## Findings
 
 **The drift (from the original lab's report):**
@@ -371,3 +414,37 @@ The predictions, written before the first full run:
 | The default thresholds and rules are used as they are, with no idea how often they raise false alarms | `python -m monitoring.calibrate` measures false alarms and drift caught for three alarm rules, two reference sizes and four batch sizes, and calibrates per-column thresholds on separate no-drift batches (step 3) |
 | A single report, run once by hand in a notebook | `python -m monitoring.stream` checks a 20-day stream of production batches with calibrated alerts written as Evidently tests, and stores every day in a local Evidently workspace with a dashboard, browsed with `evidently ui` (step 4) |
 | Drift is treated as the problem, with no check of whether it hurts the model | `python -m monitoring.impact` checks 472 batches with five kinds of drift (covariate shift, broken features, concept drift, the lab's shift, none) against the model's actual quality, and adds an alarm on quality estimated from the model's own confidence, without labels (step 5) |
+| No tests | 26 pytest tests, including a check that the report prints what this README shows, and quick end-to-end runs of the calibration, the stream and the measurement of drift against quality |
+| Manual cell-by-cell steps | `run_lab.sh`: Python check, pinned install, tests and every step in one command |
+
+## Project layout
+
+```text
+MLOps-Lab6/
+├── run_lab.sh              the whole lab in one command
+├── requirements.txt        pinned package versions
+├── pytest.ini              test settings
+├── monitoring/
+│   ├── data.py             the Adult data and the original lab's split
+│   ├── model.py            the model and its held-out reference
+│   ├── lab.py              python -m monitoring: the report
+│   ├── calibrate.py        python -m monitoring.calibrate: false alarms and drift caught
+│   ├── stream.py           python -m monitoring.stream: the day-by-day stream and the workspace
+│   └── impact.py           python -m monitoring.impact: drift against the model's quality
+├── tests/                  pytest tests
+├── results/                the results of the full runs shown in this README
+├── original/Lab1.ipynb     the course's notebook (its API token redacted)
+├── runs/                   each run's results (created when you run; not in git)
+└── workspace/              the Evidently workspace (created by the stream; not in git)
+```
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `Python 3.10 to 3.13 is needed` from `run_lab.sh` | Install Python 3.12 (see [Prerequisites](#prerequisites)), delete `.venv`, and run again, or point at it: `PYTHON=/path/to/python3.12 ./run_lab.sh` |
+| An `ImportError` from inside Evidently on `import evidently` | pandas 3 is installed. Evidently 0.7.23 needs pandas 2: `pip install -r requirements.txt` (pandas 2.3.3) in the `.venv` |
+| The first run fails downloading the data (`URLError`, or an OpenML error) | The Adult data is downloaded once from OpenML, so the first run needs the internet. If a download was interrupted, delete `~/scikit_learn_data/openml` and run again |
+| A step is many times slower than this README says | The laptop is probably on battery and throttling its cores: plug it in. `--workers` sets how many processes the parallel steps use |
+| `evidently ui` fails because port 8000 is in use | Use another port: `evidently ui --workspace workspace --port 8001`, then open http://localhost:8001 |
+| `ValueError: An empty column '...' was provided for drift calculation` | A column in the batch has no values at all. Evidently 0.7.23 raises this instead of reporting drift; in monitoring, treat it as an alert (see [Findings](#findings)) |
