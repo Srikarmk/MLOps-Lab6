@@ -168,18 +168,21 @@ def check_day(day, batch, limits):
             "inputs_dataset_test": c["dataset"]["dataset_drifted"]}}
 
 
-def store(workspace_dir, runs):
-    """Save every day's two reports to a local Evidently workspace, with a dashboard for each project."""
+def store(workspace_dir, runs, projects=PROJECTS, descriptions=DESCRIPTIONS):
+    """Save each run's reports to a local Evidently workspace, with a dashboard for each project.
+
+    `runs` is a list of (run name, {project key: report}). Projects with the same names from an earlier run are
+    replaced, so rerunning doesn't pile up copies."""
     from evidently.sdk.models import PanelMetric
     from evidently.sdk.panels import line_plot_panel
     from evidently.ui.workspace import Workspace
 
     workspace = Workspace.create(str(workspace_dir))
-    for name in PROJECTS.values():  # replace this lab's projects from an earlier run
+    for name in projects.values():  # replace these projects from an earlier run
         for project in workspace.search_project(name):
             workspace.delete_project(project.id)
-    projects = {key: workspace.create_project(name, description=DESCRIPTIONS[key])
-                for key, name in PROJECTS.items()}
+    projects = {key: workspace.create_project(name, description=descriptions[key])
+                for key, name in projects.items()}
     for key, project in projects.items():
         project.dashboard.add_panel(line_plot_panel(title="Drifted input columns", size="half", values=[
             PanelMetric(legend="columns", metric="DriftedColumnsCount", metric_labels={"value_type": "count"})]))
@@ -187,8 +190,8 @@ def store(workspace_dir, runs):
             PanelMetric(legend="probability", metric="ValueDrift", metric_labels={"column": "probability"})]))
         project.dashboard.add_panel(line_plot_panel(title="Accuracy and recall", size="full", values=[
             PanelMetric(legend="accuracy", metric="Accuracy"), PanelMetric(legend="recall", metric="Recall")]))
-        for day, reports in runs:
-            workspace.add_run(project.id, reports[key], name=f"day {day}")
+        for run_name, reports in runs:
+            workspace.add_run(project.id, reports[key], name=run_name)
     return projects
 
 
@@ -221,7 +224,7 @@ def main(argv=None):
     for day in range(1, DAYS + 1):
         batch = make_batch(production_share(day), [1, day])
         default, calibrated, row = check_day(day, batch, limits)
-        runs.append((day, {"default": default, "calibrated": calibrated}))
+        runs.append((f"day {day}", {"default": default, "calibrated": calibrated}))
         timeline.append(row)
         c = row["calibrated"]
         defaults = (("DRIFT" if row["default"]["dataset_drift"] else "-") + " / "

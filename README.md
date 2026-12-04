@@ -4,11 +4,13 @@ This lab monitors a model in production with [Evidently](https://www.evidentlyai
 
 The data is the Adult census data (48,842 people from the 1994 US census). As in the original, the "production" data is the people with the three most common education levels (some college, high school, bachelor's degree), and the reference data is everyone else. The model predicts whether a person's income is over $50K.
 
+The last step adds a second dataset whose drift is real rather than split or simulated: Elec2, an electricity market recorded every half hour from 1996 to 1998, monitored month by month.
+
 ## Contents
 
 - [Prerequisites](#prerequisites) and [Setup](#setup)
 - [Run the whole lab in one command](#run-the-whole-lab-in-one-command)
-- The steps, each a command: [the report](#run-the-report), [calibrate the drift check](#calibrate-the-drift-check), [monitor the model day by day](#monitor-the-model-day-by-day), [does drift mean the model got worse?](#does-drift-mean-the-model-got-worse)
+- The steps, each a command: [the report](#run-the-report), [calibrate the drift check](#calibrate-the-drift-check), [monitor the model day by day](#monitor-the-model-day-by-day), [does drift mean the model got worse?](#does-drift-mean-the-model-got-worse), [real drift over time](#real-drift-over-time-an-electricity-market)
 - [Tests](#tests)
 - [Findings](#findings)
 - [What changed from the original lab](#what-changed-from-the-original-lab)
@@ -19,7 +21,7 @@ The data is the Adult census data (48,842 people from the 1994 US census). As in
 - **Python 3.10 to 3.13** (Evidently 0.7.23 needs 3.10 or newer; tested on 3.12). Check with `python3 --version`. To install 3.12 on macOS: `brew install python@3.12`; on Ubuntu: `sudo apt install python3.12 python3.12-venv`; on Windows, the installer from [python.org](https://www.python.org/downloads/).
 - **git**, to clone the repository.
 - **bash**, for `run_lab.sh`: built into macOS and Linux. On Windows, use WSL 2 or Git Bash, or run the steps one by one.
-- About 900 MB of disk for the packages, and an internet connection for the first run (the data is downloaded from OpenML, about 3 MB).
+- About 900 MB of disk for the packages, and an internet connection for the first run (the two datasets are downloaded from OpenML, about 4 MB in all).
 
 No Evidently account is needed: the reports and the dashboard are saved locally.
 
@@ -50,9 +52,9 @@ cd MLOps-Lab6
 1. finds Python 3.10 to 3.13 and creates `.venv` (only the first time; to choose the Python, `PYTHON=/path/to/python3.12 ./run_lab.sh`)
 2. installs the pinned packages
 3. runs the [tests](#tests)
-4. runs each step in turn: [the report](#run-the-report), [the calibration](#calibrate-the-drift-check), [the day-by-day stream](#monitor-the-model-day-by-day) and [drift against quality](#does-drift-mean-the-model-got-worse)
+4. runs each step in turn: [the report](#run-the-report), [the calibration](#calibrate-the-drift-check), [the day-by-day stream](#monitor-the-model-day-by-day), [drift against quality](#does-drift-mean-the-model-got-worse) and [real drift over time](#real-drift-over-time-an-electricity-market)
 
-The first install takes about a minute, and the run about 9 minutes after it. `./run_lab.sh --quick` runs a short version of every step in about 3 minutes. Keep the computer plugged in: on battery, a laptop can slow the parallel steps down many times over (one step took 26 minutes on battery and 1 minute plugged in). The full run's output should match the "You should see" blocks below (the quick run's numbers differ), and each step's results are saved in `runs/`.
+The first install takes about a minute, and the run about 10 minutes after it. `./run_lab.sh --quick` runs a short version of every step in about 4 minutes. Keep the computer plugged in: on battery, a laptop can slow the parallel steps down many times over (one step took 26 minutes on battery and 1 minute plugged in). The full run's output should match the "You should see" blocks below (the quick run's numbers differ), and each step's results are saved in `runs/`.
 
 ## Run the report
 
@@ -348,18 +350,97 @@ The predictions, written before the first full run:
 | Covariate shift: the estimate's changes track the actual ones (accuracy within 0.015 on average), and its alarms match harm better than the input alarm's | **Held:** its mean error was 0.007. 59% of its alarms were on harmed batches, against 33%, though it caught 91% of harmed batches to the input alarm's 100%. |
 | The lab's shift: the estimate misses part of the fall in recall, because the model is wrong about education levels it never saw without knowing it | **Failed.** With every row from production, recall fell 0.363 and the estimate saw a fall of 0.337. Its error, 0.026, was the same as for `capital-gain` lost in every row. With `education` missing, the model's confidence falls too, so the estimate sees it. |
 
+## Real drift over time: an electricity market
+
+```bash
+python -m monitoring.real
+```
+
+Steps 2 to 5 split or simulated their drift. This step uses drift that actually happened, on a second dataset: **Elec2** (Harries, 1999), the New South Wales electricity market recorded every half hour for 944 days from 7 May 1996 (45,312 records, downloaded once from OpenML, under 1 MB). The model predicts whether the price goes UP or DOWN against its average over the previous 24 hours. Over the next two and a half years the market's prices and demand moved. Data from the neighbouring state of Victoria only starts on 5 May 1997: before that, its three columns (`vicprice`, `vicdemand`, `transfer`) hold a single filled-in value. It takes about a minute (`--quick` checks it runs in about 20 seconds).
+
+Everything runs in time order, as it would in production:
+1. **The model** (the same kind as in step 2) is trained on the first 26 weeks, 7 May to 4 November 1996. It never splits on the Victoria columns, which never moved in that period. The `date` column is left out: it is a time index, so a model or a drift check on it would only see time passing.
+2. **The next 13 weeks are the monitoring reference** (the model's accuracy there: 0.833).
+3. **Alert limits are set on the 13 weeks after that,** on every 29-day window (sliding by a day, 62 windows), each to alarm on about 5% of them, as in steps 3 to 5. The alerts are: any input column, drift of the predicted probability, quality estimated from the model's confidence (step 5), and accuracy or recall (which needs labels).
+4. **20 months of 29 days are monitored,** from 5 May 1997 to 5 December 1998. Each month is checked with Evidently's defaults and with the calibrated limits, and stored in the Evidently workspace as a third project, browsed with `evidently ui --workspace workspace` like step 4's.
+5. **The model is never retrained** during monitoring (the *frozen* model). To see whether a drop could have been fixed, each month is also scored by a model retrained on the 26 labelled weeks just before it.
+
+Calibrating on the months just before monitoring exposed a mismatch between step 3's calibration and Evidently. Evidently flags a column whose score is *at or above* its threshold, while the calibration counted only scores above it. With real data the Victoria columns score exactly 0 in every calibration window, so a threshold of 0 would flag them every month, even unchanged. Each calibrated threshold is now set just above the calibrated value. For steps 3 to 5 this changes nothing printed.
+
+You should see:
+
+```text
+Elec2: 45,312 half-hourly records, 7 May 1996 to 6 December 1998
+Model trained on 7 May 1996 to 4 November 1996 (8,736 records); reference 5 November 1996 to 3 February 1997 (4,368, accuracy 0.833)
+The model splits on: day, period, nswprice, nswdemand (never on the Victoria columns, constant until 5 May 1997)
+
+==> Alert limits from 62 windows of 29 days, 4 February 1997 to 4 May 1997
+Inputs: each column's 96.75% quantile; output: probability drift above 0.8454; estimate: accuracy below 0.800 or recall below 0.469; quality: accuracy below 0.691 or recall below 0.282
+
+==> 20 months of 29 days, from 5 May 1997
+month from accuracy estim. retrain recall  defaults   calibrated: inputs (drifted columns) / output / estimate / QUALITY
+1997-05-05    0.815  0.859   0.810  0.605  DRIFT/Q    demand, vprice, vdemand, transfer / -     / -   / -
+1997-06-03    0.603  0.920   0.727  0.240  DRIFT/Q    price, demand, vprice, vdemand, transfer / DRIFT / -   / HARMED
+1997-07-02    0.710  0.973   0.757  0.124  DRIFT/Q    price, demand, vprice, vdemand, transfer / DRIFT / -   / HARMED
+1997-07-31    0.661  0.963   0.756  0.136  DRIFT/Q    price, demand, vprice, vdemand, transfer / DRIFT / -   / HARMED
+1997-08-29    0.693  0.974   0.723  0.225  DRIFT/Q    price, demand, vprice, vdemand, transfer / DRIFT / -   / HARMED
+1997-09-27    0.665  0.927   0.740  0.239  DRIFT/Q    price, vprice, vdemand, transfer / DRIFT / -   / HARMED
+1997-10-26    0.621  0.933   0.708  0.134  DRIFT/Q    price, vprice, vdemand, transfer / DRIFT / -   / HARMED
+1997-11-24    0.652  0.973   0.722  0.128  DRIFT/Q    price, demand, vprice, vdemand, transfer / DRIFT / -   / HARMED
+1997-12-23    0.637  0.984   0.715  0.058  DRIFT/Q    price, vprice, vdemand, transfer / DRIFT / -   / HARMED
+1998-01-21    0.634  0.987   0.740  0.038  DRIFT/Q    price, demand, vprice, vdemand, transfer / DRIFT / -   / HARMED
+1998-02-19    0.553  0.990   0.684  0.042  DRIFT/Q    price, demand, vprice, vdemand, transfer / DRIFT / -   / HARMED
+1998-03-20    0.616  0.980   0.721  0.029  DRIFT/Q    price, vprice, vdemand, transfer / DRIFT / LOW / HARMED
+1998-04-18    0.674  0.985   0.705  0.110  DRIFT/Q    price, vprice, vdemand, transfer / DRIFT / -   / HARMED
+1998-05-17    0.766  0.950   0.709  0.421  DRIFT/Q    price, demand, vprice, vdemand, transfer / DRIFT / -   / -
+1998-06-15    0.807  0.894   0.623  0.721  DRIFT/-    price, demand, vprice, vdemand, transfer / -     / -   / -
+1998-07-14    0.787  0.819   0.710  0.813  DRIFT/-    demand, vprice, vdemand, transfer / -     / -   / -
+1998-08-12    0.851  0.835   0.844  0.848  DRIFT/-    demand, vprice, vdemand, transfer / -     / -   / -
+1998-09-10    0.843  0.886   0.860  0.762  DRIFT/-    vprice, vdemand, transfer    / -     / -   / -
+1998-10-09    0.813  0.879   0.824  0.665  DRIFT/Q    vprice, vdemand, transfer    / -     / -   / -
+1998-11-07    0.760  0.887   0.823  0.524  DRIFT/Q    vprice, vdemand, transfer    / -     / -   / -
+
+==> Alerts over the 20 months (12 harmed: accuracy or recall below its limit)
+Evidently's dataset drift rule fired on 20; its ±20% quality tests failed on 16
+alarm                              months of which harmed harmed months caught
+inputs (any column)                    20             60%                 100%
+output (probability drift)             13             92%                 100%
+estimated quality (no labels)           1            100%                   8%
+
+==> Retraining each month on the 26 weeks before it: better in 15 of 20 months, mean accuracy 0.745 against 0.708 frozen (+0.037)
+Rank correlation (Spearman) with the frozen model's actual accuracy: estimated accuracy -0.73, probability drift -0.81, drifted input columns -0.42
+
+Saved runs/<date-time>-real/real.json and runs/<date-time>-real/real.png, and the 20 months to the Evidently workspace in workspace/ (project: Elec2 market model: real drift, month by month)
+```
+
+`month from` is each month's first day; `accuracy` and `recall` are the frozen model's, and `estim.` its accuracy estimated without labels; `retrain` is the accuracy of the model retrained on the 26 weeks before. Under `defaults`, `DRIFT` is Evidently's dataset drift rule and `Q` a failed ±20% quality test. The results are also in [results/real.json](results/real.json).
+
+![The frozen model's actual and estimated accuracy and a retrained model's accuracy, month by month from May 1997 to November 1998, and the months each alert fired](results/real.png)
+
+The predictions, written before the monitoring run. Already known when they were written: the model never splits on the Victoria columns; Evidently scores a column that was constant in the reference at 100 or more, rather than erroring; and `nswprice` and `nswdemand` drift by about 1.4 between a summer and a winter month.
+
+| Prediction | Result |
+|---|---|
+| The calibrated input alarm fires on at least 90% of months, including months where the model's accuracy holds | **Held:** all 20 months, 8 of them unharmed |
+| Evidently's default dataset rule fires on more than half of the months | **Held:** all 20 |
+| The frozen model's accuracy or recall falls below its limit in at least half of the months | **Held:** 12 of 20 |
+| The confidence-based estimate tracks real drift worse than step 5's simulated covariate shift: a rank correlation with actual accuracy below 0.5 (step 5: 0.91) | **Held, more strongly than predicted:** −0.73. The estimate moved the *opposite* way to the accuracy. |
+| A model retrained each month on the latest 26 labelled weeks beats the frozen model in at least 70% of months, by at least 2 points on average | **Held:** 15 of 20 months, 3.7 points on average |
+| The output alarm fires on fewer months than the input alarm, and a larger share of its alarms fall on harmed months | **Held:** 13 months against 20, and 92% of them harmed against 60% |
+
 ## Tests
 
 ```bash
 python -m pytest
 ```
 
-26 tests in [tests/](tests), about a minute. They check:
+33 tests in [tests/](tests), one to two minutes. They check:
 - **the data and the model:** the original lab's split (14,155 reference and 34,687 production rows), the stratified held-out reference, the predictions, and that production's education levels are scored as missing
 - **the report:** that data with a column that isn't described is refused, that a p-value test flags drift by a *low* score, that a column missing from the report is an error, and that `python -m monitoring` prints exactly what this README shows
-- **the calibration:** that calibrated thresholds alarm on the target share of no-drift batches (and keep it on separate ones), Evidently's dataset rule, and a quick end-to-end run
+- **the calibration:** that calibrated thresholds alarm on the target share of no-drift batches (and keep it on separate ones), that a column that never moved alarms in Evidently only once it moves, Evidently's dataset rule, and a quick end-to-end run
 - **the stream:** the production share by day, that out-of-fold predictions score training rows like new data, the alert limits, and that a rerun replaces the workspace's projects instead of adding more
 - **the kinds of drift:** that the confidence-based estimate is right when the probabilities are, that covariate shift only resamples rows, that a broken feature changes only its column, that concept drift changes only labels near the line, that Evidently errors on an entirely missing column, and a quick end-to-end run
+- **real drift over time:** that Elec2 is in time order with dates that match its weekdays, that the Victoria columns are filled in until May 1997, that the training, reference, calibration and monitored periods follow each other without overlap, that the frozen model never uses the Victoria columns, and a quick end-to-end run that stores its months in the workspace
 
 ## Findings
 
@@ -400,6 +481,14 @@ python -m pytest
 - **So the alerts that matter are estimated quality without labels, and actual quality once labels arrive.** Input drift is better used to explain an alert (which column moved) than to raise one.
 - **Evidently errors out when a column arrives entirely empty.** In version 0.7.23, a column with every value missing makes the whole report fail ("An empty column ... was provided for drift calculation"), instead of reporting the strongest drift there is. A monitoring job has to catch that error and treat it as an alert. The lab's "native-country lost" bug fills the column in as `Unknown` for this reason.
 
+**Real drift over time** (`python -m monitoring.real`, Elec2):
+- **The input alarm was always on.** It fired in all 20 months, and so did Evidently's dataset drift rule. Three of the alarming columns are Victoria's, which only switched on in May 1997: the model never uses them, yet they alone would raise the input alarm every month. Without them the alarm still fired in 17 months, 5 of them unharmed.
+- **The model failed for a year, quietly.** From June 1997 to April 1998 the frozen model's accuracy was 0.55 to 0.71, against 0.83 on the reference, and its recall fell as low as 0.03. It predicted UP for 1% to 13% of half-hours while 33% to 52% went up. Those were the months of low prices (a monthly mean of 0.033 to 0.052, against 0.071 in training). When prices came back from June 1998, its accuracy came back too (0.79 to 0.85 from June to October).
+- **The model's confidence pointed the wrong way.** In those bad months its confidence *rose*: an average of 0.92 to 0.99, against 0.81 on the reference. So the label-free estimate of its accuracy went up as the real accuracy went down (rank correlation −0.73), and its alarm fired in 1 of the 12 harmed months. Step 5's best label-free signal failed on real drift, as step 5 warned it could: it relies on the model's probabilities staying right.
+- **Drift of the model's output was the alert to trust.** It fired in 13 months, 12 of them harmed, and caught all 12 harmed months. Its score's rank correlation with accuracy was −0.81, against −0.42 for the number of drifted inputs.
+- **Retraining helped, but not always.** A model retrained each month on the 26 weeks before beat the frozen model in 15 of 20 months, by 3.7 points on average, and kept accuracy above 0.68 through the bad year. But in June 1998, after prices recovered, the retrained model had learned from the low-price months and scored 0.62 against the frozen model's 0.81. Retraining on the latest data assumes the latest data looks like what comes next.
+- **Evidently's defaults were no help here either.** The dataset drift rule fired every month, harmed or not. The ±20% quality tests failed in 16 months, including the last two, when the frozen model's accuracy (0.81, 0.76) passed its test: in October 1998 only log loss failed, in November recall and log loss.
+
 ## What changed from the original lab
 
 | Problem in the original | Change |
@@ -416,6 +505,8 @@ python -m pytest
 | Drift is treated as the problem, with no check of whether it hurts the model | `python -m monitoring.impact` checks 472 batches with five kinds of drift (covariate shift, broken features, concept drift, the lab's shift, none) against the model's actual quality, and adds an alarm on quality estimated from the model's own confidence, without labels (step 5) |
 | No tests | 26 pytest tests, including a check that the report prints what this README shows, and quick end-to-end runs of the calibration, the stream and the measurement of drift against quality |
 | Manual cell-by-cell steps | `run_lab.sh`: Python check, pinned install, tests and every step in one command |
+| Only drift made by splitting one dataset | `python -m monitoring.real` monitors a second dataset with real drift over time (Elec2, 1996 to 1998) month by month in time order, compares the alerts with what actually happened and with a monthly retrained model, and stores the months in the Evidently workspace (step 7) |
+| Calibrated thresholds counted a score above the threshold, while Evidently flags one at or above it: a column that was constant before monitoring would be flagged every month | Each calibrated threshold is set just above the calibrated value, so Evidently's verdicts match the calibration (step 7) |
 
 ## Project layout
 
@@ -430,12 +521,13 @@ MLOps-Lab6/
 │   ├── lab.py              python -m monitoring: the report
 │   ├── calibrate.py        python -m monitoring.calibrate: false alarms and drift caught
 │   ├── stream.py           python -m monitoring.stream: the day-by-day stream and the workspace
-│   └── impact.py           python -m monitoring.impact: drift against the model's quality
+│   ├── impact.py           python -m monitoring.impact: drift against the model's quality
+│   └── real.py             python -m monitoring.real: real drift over time, on Elec2
 ├── tests/                  pytest tests
 ├── results/                the results of the full runs shown in this README
 ├── original/Lab1.ipynb     the course's notebook (its API token redacted)
 ├── runs/                   each run's results (created when you run; not in git)
-└── workspace/              the Evidently workspace (created by the stream; not in git)
+└── workspace/              the Evidently workspace (created by the stream and real.py; not in git)
 ```
 
 ## Troubleshooting

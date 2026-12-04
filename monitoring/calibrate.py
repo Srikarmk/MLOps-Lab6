@@ -130,13 +130,19 @@ def calibrate_thresholds(batches, columns, target=TARGET_FALSE_ALARMS):
     Every column gets the same quantile of its own scores. Columns differ in how much their scores vary by
     chance, so a common quantile, rather than a common threshold, gives each the same share of the alarms.
     The lowest quantile that keeps the alarm rate at or below `target` is used.
+
+    A batch alarms when a score is above its column's threshold. Evidently's tests flag a score *at or above*
+    the threshold, so each threshold is returned as the next number above the calibrated one: Evidently then
+    gives the same verdicts. It matters for a column that is constant before monitoring starts: its scores are
+    all exactly 0, and a threshold of 0 would flag it in every batch.
     """
     scores = {c: np.array([b["columns"][c]["driftness"] for b in batches]) for c in columns}
+    above = lambda thresholds: {c: float(np.nextafter(t, np.inf)) for c, t in thresholds.items()}
     for level in np.arange(0.90, 1.0, 0.0005):
         thresholds = {c: float(np.quantile(scores[c], level, method="higher")) for c in columns}
         if alarm_rate(batches, thresholds) <= target:
-            return thresholds, round(float(level), 4)
-    return {c: float(scores[c].max()) for c in columns}, 1.0
+            return above(thresholds), round(float(level), 4)
+    return above({c: float(scores[c].max()) for c in columns}), 1.0
 
 
 def alarms(batch, thresholds):

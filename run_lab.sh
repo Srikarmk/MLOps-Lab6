@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Runs the whole lab end to end:
 #   find Python 3.10-3.13 -> .venv + pinned packages -> tests -> the report -> calibration -> the day-by-day
-#   stream (stored in an Evidently workspace) -> drift against the model's quality
+#   stream (stored in an Evidently workspace) -> drift against the model's quality -> real drift over time (Elec2)
 #
-#   ./run_lab.sh            the full lab (about 9 minutes after the install, plugged in)
-#   ./run_lab.sh --quick    a short version of everything (about 3 minutes after the install)
+#   ./run_lab.sh            the full lab (about 10 minutes after the install, plugged in)
+#   ./run_lab.sh --quick    a short version of everything (about 4 minutes after the install)
 #
 # Override the Python used to create .venv with PYTHON=/path/to/python3.12
 set -euo pipefail
@@ -63,6 +63,9 @@ step "Monitor the model day by day (stored in the Evidently workspace in workspa
 
 step "Does drift mean the model got worse?"
 .venv/bin/python -m monitoring.impact ${QUICK[@]+"${QUICK[@]}"}
+
+step "Real drift over time: the Elec2 electricity market, month by month (also stored in workspace/)"
+.venv/bin/python -m monitoring.real ${QUICK[@]+"${QUICK[@]}"}
 
 step "Done"
 echo "Each run's results are in runs/. Browse the stored days in Evidently's interface with:"

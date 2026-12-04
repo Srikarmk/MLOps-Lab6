@@ -46,3 +46,21 @@ def test_the_quick_calibration_runs(tmp_path):
         for result in by_size.values():
             rates = result["all 14 columns"]["false_alarms"]
             assert all(0 <= r <= 1 for r in rates.values())
+
+
+def test_a_column_that_never_moved_alarms_only_when_it_moves():
+    """Evidently flags a score at or above the threshold, so a threshold of 0 would flag a constant column always."""
+    import pandas as pd
+    from evidently import DataDefinition, Dataset, Report
+    from evidently.presets import DataDriftPreset
+
+    calibration = [{"columns": {"x": {"driftness": 0.0}}} for _ in range(50)]
+    thresholds, _ = calibrate.calibrate_thresholds(calibration, ["x"])
+    assert thresholds["x"] > 0
+    definition = DataDefinition(numerical_columns=["x"])
+    drifted = lambda current: Report([DataDriftPreset(per_column_threshold=thresholds)], include_tests=True).run(
+        current_data=Dataset.from_pandas(pd.DataFrame({"x": current}), data_definition=definition),
+        reference_data=Dataset.from_pandas(pd.DataFrame({"x": [1.0] * 2000}), data_definition=definition),
+    ).dict()["tests"][-1]["status"] == "FAIL"
+    assert not drifted([1.0] * 500)
+    assert drifted([1.0] * 400 + [2.0] * 100)

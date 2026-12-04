@@ -1,0 +1,948 @@
+{
+  "settings": {
+    "train_days": 182,
+    "reference_days": 91,
+    "calibration_days": 90,
+    "month_days": 29,
+    "months": 20,
+    "calibration_windows": 62,
+    "target_false_alarms": 0.05
+  },
+  "limits": {
+    "inputs": {
+      "day": 0.02869483234404419,
+      "period": 5e-324,
+      "nswprice": 0.9817511927452182,
+      "nswdemand": 0.5304075032150634,
+      "vicprice": 5e-324,
+      "vicdemand": 5e-324,
+      "transfer": 5e-324
+    },
+    "inputs_quantile": 0.9675,
+    "probability": 0.845357320544697,
+    "accuracy": 0.6907507183908046,
+    "recall": 0.2819510979425692,
+    "estimate": {
+      "accuracy": 0.800421581927399,
+      "recall": 0.46915578578859024
+    }
+  },
+  "summary": {
+    "months": 20,
+    "harmed": 12,
+    "default_dataset_drift": 20,
+    "default_quality_failed": 16,
+    "alarms": {
+      "inputs": {
+        "months": 20,
+        "precision": 0.6,
+        "recall": 1.0
+      },
+      "output": {
+        "months": 13,
+        "precision": 0.9230769230769231,
+        "recall": 1.0
+      },
+      "estimate": {
+        "months": 1,
+        "precision": 1.0,
+        "recall": 0.08333333333333333
+      }
+    },
+    "retrained": {
+      "months_better": 15,
+      "mean_gain": 0.03692528735632185,
+      "frozen_mean": 0.708117816091954,
+      "retrained_mean": 0.7450431034482758
+    },
+    "correlation": {
+      "estimated accuracy": -0.732330827067669,
+      "probability drift": -0.806015037593985,
+      "drifted input columns": -0.41503594416427764
+    }
+  },
+  "timeline": [
+    {
+      "month": 1,
+      "start": "1997-05-05",
+      "rows": 1392,
+      "accuracy": 0.8146551724137931,
+      "recall": 0.6054054054054054,
+      "retrained_accuracy": 0.8096264367816092,
+      "estimate": {
+        "accuracy": 0.858553142043609,
+        "recall": 0.7114002367646953
+      },
+      "up_share": 0.39870689655172414,
+      "scores": {
+        "day": 0.02869483234404294,
+        "period": 0.0,
+        "nswprice": 0.7514004940115464,
+        "nswdemand": 0.6644395544343971,
+        "vicprice": 1.1456932471264367,
+        "vicdemand": 119.01569396551724,
+        "transfer": 126.53159698275861
+      },
+      "probability_score": 0.5400713350006289,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": [
+          "recall"
+        ]
+      },
+      "alarms": {
+        "inputs": true,
+        "output": false,
+        "estimate": false,
+        "harmed": false
+      },
+      "drifted_columns": [
+        "nswdemand",
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 2,
+      "start": "1997-06-03",
+      "rows": 1392,
+      "accuracy": 0.603448275862069,
+      "recall": 0.2398884239888424,
+      "retrained_accuracy": 0.7270114942528736,
+      "estimate": {
+        "accuracy": 0.9195812924567697,
+        "recall": 0.6594349591436584
+      },
+      "up_share": 0.5150862068965517,
+      "scores": {
+        "day": 0.02869483234404418,
+        "period": 0.0,
+        "nswprice": 1.3389929744181395,
+        "nswdemand": 1.3076998488676668,
+        "vicprice": 1.3802284482758616,
+        "vicdemand": 129.0478807471264,
+        "transfer": 166.2747844827586
+      },
+      "probability_score": 0.9897793487503375,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": [
+          "accuracy",
+          "recall",
+          "f1",
+          "log_loss"
+        ]
+      },
+      "alarms": {
+        "inputs": true,
+        "output": true,
+        "estimate": false,
+        "harmed": true
+      },
+      "drifted_columns": [
+        "nswprice",
+        "nswdemand",
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 3,
+      "start": "1997-07-02",
+      "rows": 1392,
+      "accuracy": 0.7104885057471264,
+      "recall": 0.12418300653594772,
+      "retrained_accuracy": 0.757183908045977,
+      "estimate": {
+        "accuracy": 0.9727893857448379,
+        "recall": 0.6245890255519881
+      },
+      "up_share": 0.3297413793103448,
+      "scores": {
+        "day": 0.02869483234404297,
+        "period": 0.0,
+        "nswprice": 1.5376762949890768,
+        "nswdemand": 1.459037302929265,
+        "vicprice": 1.0990646551724135,
+        "vicdemand": 134.07148204022988,
+        "transfer": 185.11878807471265
+      },
+      "probability_score": 1.2660474879570451,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": [
+          "recall",
+          "f1",
+          "log_loss"
+        ]
+      },
+      "alarms": {
+        "inputs": true,
+        "output": true,
+        "estimate": false,
+        "harmed": true
+      },
+      "drifted_columns": [
+        "nswprice",
+        "nswdemand",
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 4,
+      "start": "1997-07-31",
+      "rows": 1392,
+      "accuracy": 0.6609195402298851,
+      "recall": 0.13553113553113552,
+      "retrained_accuracy": 0.7564655172413793,
+      "estimate": {
+        "accuracy": 0.9631817660352513,
+        "recall": 0.618060179735925
+      },
+      "up_share": 0.3922413793103448,
+      "scores": {
+        "day": 0.028694832344044185,
+        "period": 0.0,
+        "nswprice": 1.6288870454692104,
+        "nswdemand": 1.1818905387920784,
+        "vicprice": 1.1985811781609195,
+        "vicdemand": 124.38953520114944,
+        "transfer": 180.14328807471264
+      },
+      "probability_score": 1.2327955876754144,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": [
+          "accuracy",
+          "precision",
+          "recall",
+          "f1",
+          "log_loss"
+        ]
+      },
+      "alarms": {
+        "inputs": true,
+        "output": true,
+        "estimate": false,
+        "harmed": true
+      },
+      "drifted_columns": [
+        "nswprice",
+        "nswdemand",
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 5,
+      "start": "1997-08-29",
+      "rows": 1392,
+      "accuracy": 0.6925287356321839,
+      "recall": 0.22495274102079396,
+      "retrained_accuracy": 0.7227011494252874,
+      "estimate": {
+        "accuracy": 0.9740845041434364,
+        "recall": 0.8500608156820948
+      },
+      "up_share": 0.3800287356321839,
+      "scores": {
+        "day": 0.028694832344044182,
+        "period": 0.0,
+        "nswprice": 1.7649987534486595,
+        "nswdemand": 0.6495835823516264,
+        "vicprice": 1.766729885057471,
+        "vicdemand": 106.05678807471264,
+        "transfer": 147.0083304597701
+      },
+      "probability_score": 1.1328708931306521,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": [
+          "recall",
+          "f1",
+          "log_loss"
+        ]
+      },
+      "alarms": {
+        "inputs": true,
+        "output": true,
+        "estimate": false,
+        "harmed": true
+      },
+      "drifted_columns": [
+        "nswprice",
+        "nswdemand",
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 6,
+      "start": "1997-09-27",
+      "rows": 1392,
+      "accuracy": 0.6645114942528736,
+      "recall": 0.23920265780730898,
+      "retrained_accuracy": 0.7399425287356322,
+      "estimate": {
+        "accuracy": 0.9274539419330649,
+        "recall": 0.643035311623941
+      },
+      "up_share": 0.4324712643678161,
+      "scores": {
+        "day": 0.02869483234404294,
+        "period": 0.0,
+        "nswprice": 1.5548750527557997,
+        "nswdemand": 0.2541656253106487,
+        "vicprice": 1.3260352011494254,
+        "vicdemand": 105.01848347701149,
+        "transfer": 128.17538218390803
+      },
+      "probability_score": 1.0504714881956596,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": [
+          "accuracy",
+          "recall",
+          "f1",
+          "log_loss"
+        ]
+      },
+      "alarms": {
+        "inputs": true,
+        "output": true,
+        "estimate": false,
+        "harmed": true
+      },
+      "drifted_columns": [
+        "nswprice",
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 7,
+      "start": "1997-10-26",
+      "rows": 1392,
+      "accuracy": 0.6214080459770115,
+      "recall": 0.13432835820895522,
+      "retrained_accuracy": 0.7076149425287356,
+      "estimate": {
+        "accuracy": 0.9326000082879963,
+        "recall": 0.4692896634080478
+      },
+      "up_share": 0.4331896551724138,
+      "scores": {
+        "day": 0.02869483234404294,
+        "period": 0.0,
+        "nswprice": 1.6799738031943745,
+        "nswdemand": 0.24829089474334978,
+        "vicprice": 1.1404798850574707,
+        "vicdemand": 130.2822047413793,
+        "transfer": 144.73795114942527
+      },
+      "probability_score": 1.1667044877959887,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": [
+          "accuracy",
+          "recall",
+          "f1",
+          "log_loss"
+        ]
+      },
+      "alarms": {
+        "inputs": true,
+        "output": true,
+        "estimate": false,
+        "harmed": true
+      },
+      "drifted_columns": [
+        "nswprice",
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 8,
+      "start": "1997-11-24",
+      "rows": 1392,
+      "accuracy": 0.6522988505747126,
+      "recall": 0.12810707456978968,
+      "retrained_accuracy": 0.7219827586206896,
+      "estimate": {
+        "accuracy": 0.9725751515666428,
+        "recall": 0.7485284426958629
+      },
+      "up_share": 0.3757183908045977,
+      "scores": {
+        "day": 0.02869483234404294,
+        "period": 0.0,
+        "nswprice": 2.30150934682914,
+        "nswdemand": 0.5805155552582661,
+        "vicprice": 5.655288074712663,
+        "vicdemand": 133.1936982758621,
+        "transfer": 182.34347485632182
+      },
+      "probability_score": 1.1951892690072488,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": [
+          "accuracy",
+          "recall",
+          "f1",
+          "log_loss"
+        ]
+      },
+      "alarms": {
+        "inputs": true,
+        "output": true,
+        "estimate": false,
+        "harmed": true
+      },
+      "drifted_columns": [
+        "nswprice",
+        "nswdemand",
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 9,
+      "start": "1997-12-23",
+      "rows": 1392,
+      "accuracy": 0.6372126436781609,
+      "recall": 0.05794392523364486,
+      "retrained_accuracy": 0.7147988505747126,
+      "estimate": {
+        "accuracy": 0.9844764841330513,
+        "recall": 0.6367811067650213
+      },
+      "up_share": 0.3843390804597701,
+      "scores": {
+        "day": 0.02869483234404418,
+        "period": 0.0,
+        "nswprice": 2.0246094461876893,
+        "nswdemand": 0.08545913378686945,
+        "vicprice": 1.5573778735632184,
+        "vicdemand": 175.86790158045972,
+        "transfer": 272.4849137931035
+      },
+      "probability_score": 1.3572651902446702,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 4,
+        "quality_tests_failed": [
+          "accuracy",
+          "recall",
+          "f1",
+          "roc_auc",
+          "log_loss"
+        ]
+      },
+      "alarms": {
+        "inputs": true,
+        "output": true,
+        "estimate": false,
+        "harmed": true
+      },
+      "drifted_columns": [
+        "nswprice",
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 10,
+      "start": "1998-01-21",
+      "rows": 1392,
+      "accuracy": 0.6336206896551724,
+      "recall": 0.03773584905660377,
+      "retrained_accuracy": 0.7399425287356322,
+      "estimate": {
+        "accuracy": 0.9872619850850791,
+        "recall": 0.5336739597421045
+      },
+      "up_share": 0.3807471264367816,
+      "scores": {
+        "day": 0.02869483234404297,
+        "period": 0.0,
+        "nswprice": 2.015370085661383,
+        "nswdemand": 0.6926070216160599,
+        "vicprice": 1.7777385057471262,
+        "vicdemand": 135.42007830459767,
+        "transfer": 317.40234985632185
+      },
+      "probability_score": 1.3664337022723207,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": [
+          "accuracy",
+          "precision",
+          "recall",
+          "f1",
+          "roc_auc",
+          "log_loss"
+        ]
+      },
+      "alarms": {
+        "inputs": true,
+        "output": true,
+        "estimate": false,
+        "harmed": true
+      },
+      "drifted_columns": [
+        "nswprice",
+        "nswdemand",
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 11,
+      "start": "1998-02-19",
+      "rows": 1392,
+      "accuracy": 0.5531609195402298,
+      "recall": 0.04173106646058733,
+      "retrained_accuracy": 0.6839080459770115,
+      "estimate": {
+        "accuracy": 0.9904698658178042,
+        "recall": 0.7108361642332581
+      },
+      "up_share": 0.46479885057471265,
+      "scores": {
+        "day": 0.028694832344044185,
+        "period": 0.0,
+        "nswprice": 2.1445098209284983,
+        "nswdemand": 0.5630449868716092,
+        "vicprice": 2.2513290229885055,
+        "vicdemand": 149.00292816091954,
+        "transfer": 313.48111350574715
+      },
+      "probability_score": 1.358756297175079,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": [
+          "accuracy",
+          "recall",
+          "f1",
+          "roc_auc",
+          "log_loss"
+        ]
+      },
+      "alarms": {
+        "inputs": true,
+        "output": true,
+        "estimate": false,
+        "harmed": true
+      },
+      "drifted_columns": [
+        "nswprice",
+        "nswdemand",
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 12,
+      "start": "1998-03-20",
+      "rows": 1392,
+      "accuracy": 0.6156609195402298,
+      "recall": 0.029038112522686024,
+      "retrained_accuracy": 0.7212643678160919,
+      "estimate": {
+        "accuracy": 0.9798862805689603,
+        "recall": 0.3312591460241373
+      },
+      "up_share": 0.3958333333333333,
+      "scores": {
+        "day": 0.028694832344044182,
+        "period": 0.0,
+        "nswprice": 1.8721767454989515,
+        "nswdemand": 0.3888716780310795,
+        "vicprice": 1.3329885057471262,
+        "vicdemand": 124.33116954022988,
+        "transfer": 211.7373261494253
+      },
+      "probability_score": 1.3624529611648468,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": [
+          "accuracy",
+          "precision",
+          "recall",
+          "f1",
+          "log_loss"
+        ]
+      },
+      "alarms": {
+        "inputs": true,
+        "output": true,
+        "estimate": true,
+        "harmed": true
+      },
+      "drifted_columns": [
+        "nswprice",
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 13,
+      "start": "1998-04-18",
+      "rows": 1392,
+      "accuracy": 0.6738505747126436,
+      "recall": 0.10980392156862745,
+      "retrained_accuracy": 0.7054597701149425,
+      "estimate": {
+        "accuracy": 0.9850665662009697,
+        "recall": 0.778598516024903
+      },
+      "up_share": 0.36637931034482757,
+      "scores": {
+        "day": 0.02869483234404294,
+        "period": 0.0,
+        "nswprice": 1.9439512646492063,
+        "nswdemand": 0.5097794772778478,
+        "vicprice": 1.5929676724137924,
+        "vicdemand": 112.84132974137931,
+        "transfer": 180.71038362068964
+      },
+      "probability_score": 1.3035039294522448,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": [
+          "precision",
+          "recall",
+          "f1",
+          "roc_auc",
+          "log_loss"
+        ]
+      },
+      "alarms": {
+        "inputs": true,
+        "output": true,
+        "estimate": false,
+        "harmed": true
+      },
+      "drifted_columns": [
+        "nswprice",
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 14,
+      "start": "1998-05-17",
+      "rows": 1392,
+      "accuracy": 0.7658045977011494,
+      "recall": 0.42061855670103093,
+      "retrained_accuracy": 0.709051724137931,
+      "estimate": {
+        "accuracy": 0.9499471854948386,
+        "recall": 0.8523876145265208
+      },
+      "up_share": 0.3484195402298851,
+      "scores": {
+        "day": 0.02869483234404294,
+        "period": 0.0,
+        "nswprice": 1.6078352287642992,
+        "nswdemand": 0.826468462328508,
+        "vicprice": 1.7855596264367812,
+        "vicdemand": 115.89024640804597,
+        "transfer": 187.18596839080462
+      },
+      "probability_score": 0.8990268940564826,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": [
+          "recall",
+          "f1",
+          "log_loss"
+        ]
+      },
+      "alarms": {
+        "inputs": true,
+        "output": true,
+        "estimate": false,
+        "harmed": false
+      },
+      "drifted_columns": [
+        "nswprice",
+        "nswdemand",
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 15,
+      "start": "1998-06-15",
+      "rows": 1392,
+      "accuracy": 0.8074712643678161,
+      "recall": 0.7208835341365462,
+      "retrained_accuracy": 0.6228448275862069,
+      "estimate": {
+        "accuracy": 0.8937893486600837,
+        "recall": 0.8323839707360801
+      },
+      "up_share": 0.3577586206896552,
+      "scores": {
+        "day": 0.02869483234404294,
+        "period": 0.0,
+        "nswprice": 1.570036379895407,
+        "nswdemand": 1.5487288496099738,
+        "vicprice": 3.256095545977007,
+        "vicdemand": 146.63342887931034,
+        "transfer": 179.27708548850575
+      },
+      "probability_score": 0.39516217289835703,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": []
+      },
+      "alarms": {
+        "inputs": true,
+        "output": false,
+        "estimate": false,
+        "harmed": false
+      },
+      "drifted_columns": [
+        "nswprice",
+        "nswdemand",
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 16,
+      "start": "1998-07-14",
+      "rows": 1392,
+      "accuracy": 0.7873563218390804,
+      "recall": 0.8132352941176471,
+      "retrained_accuracy": 0.7097701149425287,
+      "estimate": {
+        "accuracy": 0.8189672797491011,
+        "recall": 0.8241131369628475
+      },
+      "up_share": 0.4885057471264368,
+      "scores": {
+        "day": 0.02869483234404418,
+        "period": 0.0,
+        "nswprice": 0.24579368531775161,
+        "nswdemand": 1.59930299347037,
+        "vicprice": 1.6661566091954023,
+        "vicdemand": 153.167808908046,
+        "transfer": 189.21364008620688
+      },
+      "probability_score": 0.1289045406745821,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": []
+      },
+      "alarms": {
+        "inputs": true,
+        "output": false,
+        "estimate": false,
+        "harmed": false
+      },
+      "drifted_columns": [
+        "nswdemand",
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 17,
+      "start": "1998-08-12",
+      "rows": 1392,
+      "accuracy": 0.8512931034482759,
+      "recall": 0.8484848484848485,
+      "retrained_accuracy": 0.8441091954022989,
+      "estimate": {
+        "accuracy": 0.8353636469952802,
+        "recall": 0.8571730673782713
+      },
+      "up_share": 0.5689655172413793,
+      "scores": {
+        "day": 0.02869483234404297,
+        "period": 0.0,
+        "nswprice": 0.29385007157903204,
+        "nswdemand": 0.8875098930854862,
+        "vicprice": 1.6032097701149424,
+        "vicdemand": 122.0465007183908,
+        "transfer": 147.51699209770115
+      },
+      "probability_score": 0.1775845499252531,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": []
+      },
+      "alarms": {
+        "inputs": true,
+        "output": false,
+        "estimate": false,
+        "harmed": false
+      },
+      "drifted_columns": [
+        "nswdemand",
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 18,
+      "start": "1998-09-10",
+      "rows": 1392,
+      "accuracy": 0.8433908045977011,
+      "recall": 0.7616892911010558,
+      "retrained_accuracy": 0.8599137931034483,
+      "estimate": {
+        "accuracy": 0.8857108764905878,
+        "recall": 0.8719531879194978
+      },
+      "up_share": 0.47629310344827586,
+      "scores": {
+        "day": 0.028694832344044185,
+        "period": 0.0,
+        "nswprice": 0.5973421196380775,
+        "nswdemand": 0.4174568154652032,
+        "vicprice": 2.0444892241379167,
+        "vicdemand": 132.24709913793103,
+        "transfer": 160.5214360632184
+      },
+      "probability_score": 0.2869710010875817,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": []
+      },
+      "alarms": {
+        "inputs": true,
+        "output": false,
+        "estimate": false,
+        "harmed": false
+      },
+      "drifted_columns": [
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 19,
+      "start": "1998-10-09",
+      "rows": 1392,
+      "accuracy": 0.8132183908045977,
+      "recall": 0.6649305555555556,
+      "retrained_accuracy": 0.8239942528735632,
+      "estimate": {
+        "accuracy": 0.8793626034238384,
+        "recall": 0.8037820830825916
+      },
+      "up_share": 0.41379310344827586,
+      "scores": {
+        "day": 0.028694832344044182,
+        "period": 0.0,
+        "nswprice": 0.6413514100027329,
+        "nswdemand": 0.40752552844941436,
+        "vicprice": 1.3411932471264363,
+        "vicdemand": 123.96521264367817,
+        "transfer": 140.0245646551724
+      },
+      "probability_score": 0.4484632234505506,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": [
+          "log_loss"
+        ]
+      },
+      "alarms": {
+        "inputs": true,
+        "output": false,
+        "estimate": false,
+        "harmed": false
+      },
+      "drifted_columns": [
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    },
+    {
+      "month": 20,
+      "start": "1998-11-07",
+      "rows": 1392,
+      "accuracy": 0.7600574712643678,
+      "recall": 0.5242718446601942,
+      "retrained_accuracy": 0.8232758620689655,
+      "estimate": {
+        "accuracy": 0.8874600115351746,
+        "recall": 0.7679977283562931
+      },
+      "up_share": 0.44396551724137934,
+      "scores": {
+        "day": 0.02869483234404294,
+        "period": 0.0,
+        "nswprice": 0.7515520476714017,
+        "nswdemand": 0.38206664138737034,
+        "vicprice": 1.1989418103448275,
+        "vicdemand": 116.00364511494253,
+        "transfer": 142.80860632183905
+      },
+      "probability_score": 0.6133828985384763,
+      "default": {
+        "dataset_drift": true,
+        "drifted_columns": 5,
+        "quality_tests_failed": [
+          "recall",
+          "log_loss"
+        ]
+      },
+      "alarms": {
+        "inputs": true,
+        "output": false,
+        "estimate": false,
+        "harmed": false
+      },
+      "drifted_columns": [
+        "vicprice",
+        "vicdemand",
+        "transfer"
+      ]
+    }
+  ]
+}
